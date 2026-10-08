@@ -1,0 +1,19 @@
+# Data processing and scientific computing
+numpy
+pandas
+scipy
+scikit-learn
+joblib
+
+# Visualization
+matplotlib
+
+# Deep learning
+torch
+
+# Notebook support
+ipykernel
+nbformat
+nbclient
+
+# google.colab is provided by Colab; the notebook detects local runtimes automatically.
