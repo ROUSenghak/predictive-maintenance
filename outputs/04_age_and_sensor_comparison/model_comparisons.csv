@@ -1,4 +1,4 @@
 Comparison,Candidate,Reference,RMSE difference (candidate - reference),RMSE reduction (%)
 History Ridge versus straight countdown,Ridge,Typical-lifetime countdown,-13.661920955305192,28.181895461272337
 History Ridge versus age-only Ridge,Ridge,Age-only Ridge,-8.889592254122363,20.33983909978458
-Adding current age to history Ridge,Ridge + age,Ridge,-1.2380515954638653,3.556012153961387
+Adding current age to history Ridge,Ridge + age,Ridge,-1.238045614288339,3.5559949744408046

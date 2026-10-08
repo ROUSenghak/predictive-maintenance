@@ -4,7 +4,7 @@
   "learning_rate": 0.001,
   "max_epochs": 40,
   "patience": 7,
-  "selected_epoch": 29,
+  "selected_epoch": 26,
   "mlp_hidden_sizes": [
     64,
     32
@@ -58,12 +58,12 @@
     "train_engine_count": 80,
     "validation_engine_count": 20
   },
-  "device": "cuda",
+  "device": "cpu",
   "versions": {
     "python": "3.13.15",
     "numpy": "2.5.3",
     "sklearn": "1.9.1",
-    "torch": "2.14.1+cu130"
+    "torch": "2.14.1+cpu"
   },
   "source_sha256": {
     "data/processed/X_train.npy": "93bf4e0d0edf608b5af5ef7c6be34e39e9a265ff4cafae35cfa8bbd9009e62b6",

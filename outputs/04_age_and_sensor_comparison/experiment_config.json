@@ -73,7 +73,7 @@
   "example_engine": 7,
   "example_cycle": 100,
   "near_failure_actual_rul_max": 30,
-  "ridge_reproduction_max_absolute_difference": 0.003693212890624409,
+  "ridge_reproduction_max_absolute_difference": 7.568359364995558e-06,
   "versions": {
     "python": "3.13.15",
     "numpy": "2.5.3",
@@ -93,11 +93,11 @@
     "data/processed/val_engines.npy": "30faba1962cd69e98f86e9e3fc3094cc4e089ea76366c427d1a108d00f728345",
     "data/processed/preprocessing_metadata.json": "89f6329d83b926460e2b6ebcd12282da801584e4cead0cde1f25653444011750",
     "data/processed/scaler.joblib": "a60a5d50e4da85d38a270076bb79e3761bd6b9391d65ef40664f34660422e9bf",
-    "outputs/02_baselines_and_first_neural_network/experiment_config.json": "b0dced59c1c9e70db4402ce3dfd003237700247912949205fa3aaf51de4ea788",
-    "outputs/02_baselines_and_first_neural_network/validation_predictions.csv": "bddc3a37fe0a6929fb08b8c1289c014ad3262b3cb2fa15847fe6f0be923d5a2f",
-    "outputs/02_baselines_and_first_neural_network/validation_metrics.csv": "bedd7f9653f2c51ba4edb1906b29acdd74bfa6d4ecd986c243a46e95c4245741",
-    "outputs/03_lstm_sequence_model/experiment_config.json": "35394d40a6ef1abc98ccf58a661957509ec894063ef4b77d7a00bd26317259e4",
-    "outputs/03_lstm_sequence_model/validation_predictions.csv": "18046c34ecafdc338b5ab2bb5fd29ab09049d019dd8b2fc8e051c76c16c782f3",
-    "outputs/03_lstm_sequence_model/validation_metrics.csv": "6c450a451e6ce517e77ea54db9cba298ea5d9a033c497e7af0cebaf99ca52ca4"
+    "outputs/02_baselines_and_first_neural_network/experiment_config.json": "deae93b10fa3ee1875d03fdaa0d155c6403acd6727afff3f917668051882440b",
+    "outputs/02_baselines_and_first_neural_network/validation_predictions.csv": "1eccf9146844a3236f56e28d83c73bfe74c3c848851752e27f4d821e98ead13b",
+    "outputs/02_baselines_and_first_neural_network/validation_metrics.csv": "82ab14feb1888a5f3f83b0a9adf4f86f9844109cf2aaec6e18448e0ea2d9812c",
+    "outputs/03_lstm_sequence_model/experiment_config.json": "10c80eec00dfcda97b68807dbe035adcbeba8e4f9e14397c9e0decb752a105e1",
+    "outputs/03_lstm_sequence_model/validation_predictions.csv": "cb44ac0112d63df1b4242f655ac6c5983d4d4ae395a6dfe3980b10f72ce7ae28",
+    "outputs/03_lstm_sequence_model/validation_metrics.csv": "f5d1f03fb70ea78d5d7cef2fba9699ea1de4457606fe94508bc04f2daa780e82"
   }
 }

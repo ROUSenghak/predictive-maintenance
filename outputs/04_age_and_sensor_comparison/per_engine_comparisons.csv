@@ -19,23 +19,23 @@ engine_id,Candidate,Reference,MAE difference (cycles)
 78,Ridge,Age-only Ridge,-0.17293989604742777
 86,Ridge,Age-only Ridge,-13.335302101266748
 91,Ridge,Age-only Ridge,-50.32482356580741
-7,Ridge + age,Ridge,-0.7890891544395338
-9,Ridge + age,Ridge,-0.8597104784801388
-12,Ridge + age,Ridge,0.7222028065235726
-13,Ridge + age,Ridge,5.6398062843079515
-14,Ridge + age,Ridge,0.771704819872399
-15,Ridge + age,Ridge,-2.383357500962518
-20,Ridge + age,Ridge,-2.491520941666586
-23,Ridge + age,Ridge,4.826845292446748
-36,Ridge + age,Ridge,4.282844389337907
-37,Ridge + age,Ridge,-1.6607609577955316
-42,Ridge + age,Ridge,-0.2320313439950148
-48,Ridge + age,Ridge,-4.18068052086711
-50,Ridge + age,Ridge,-3.273957666155926
-54,Ridge + age,Ridge,-2.09320816139558
-65,Ridge + age,Ridge,2.0189760192994157
-66,Ridge + age,Ridge,-0.792731477509145
-67,Ridge + age,Ridge,3.514871278706643
-78,Ridge + age,Ridge,-2.545193274958576
-86,Ridge + age,Ridge,-1.6581760379747905
-91,Ridge + age,Ridge,10.778166687318045
+7,Ridge + age,Ridge,-0.7890782079169476
+9,Ridge + age,Ridge,-0.8597008530230852
+12,Ridge + age,Ridge,0.7222163338188423
+13,Ridge + age,Ridge,5.639818354693329
+14,Ridge + age,Ridge,0.7717127776845771
+15,Ridge + age,Ridge,-2.3833504287709566
+20,Ridge + age,Ridge,-2.4915055154030092
+23,Ridge + age,Ridge,4.826842108958381
+36,Ridge + age,Ridge,4.2828393622174765
+37,Ridge + age,Ridge,-1.6608048132867914
+42,Ridge + age,Ridge,-0.23207104425757485
+48,Ridge + age,Ridge,-4.180708281287803
+50,Ridge + age,Ridge,-3.2739268551395497
+54,Ridge + age,Ridge,-2.0932307818811218
+65,Ridge + age,Ridge,2.0190021684339
+66,Ridge + age,Ridge,-0.7927132639834706
+67,Ridge + age,Ridge,3.5148499083427325
+78,Ridge + age,Ridge,-2.5451738993180086
+86,Ridge + age,Ridge,-1.6581584505351827
+91,Ridge + age,Ridge,10.778151464516693

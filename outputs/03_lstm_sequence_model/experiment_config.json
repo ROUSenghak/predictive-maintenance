@@ -58,7 +58,7 @@
     "train_engine_count": 80,
     "validation_engine_count": 20
   },
-  "device": "cuda",
+  "device": "cpu",
   "source_sha256": {
     "data/processed/X_train.npy": "93bf4e0d0edf608b5af5ef7c6be34e39e9a265ff4cafae35cfa8bbd9009e62b6",
     "data/processed/y_train.npy": "913ba3ca9f31a211829524dc115f7f680d924dbbb500709ac40ef5bf9f6a5c47",
@@ -72,10 +72,10 @@
     "data/processed/scaler.joblib": "a60a5d50e4da85d38a270076bb79e3761bd6b9391d65ef40664f34660422e9bf"
   },
   "baseline_experiment": "outputs/02_baselines_and_first_neural_network",
-  "baseline_prediction_sha256": "bddc3a37fe0a6929fb08b8c1289c014ad3262b3cb2fa15847fe6f0be923d5a2f",
+  "baseline_prediction_sha256": "1eccf9146844a3236f56e28d83c73bfe74c3c848851752e27f4d821e98ead13b",
   "versions": {
     "python": "3.13.15",
     "numpy": "2.5.3",
-    "torch": "2.14.1+cu130"
+    "torch": "2.14.1+cpu"
   }
 }
