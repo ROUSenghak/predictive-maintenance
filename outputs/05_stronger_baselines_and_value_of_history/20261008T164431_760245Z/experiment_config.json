@@ -1,0 +1,340 @@
+{
+  "run_id": "20261008T164431_760245Z",
+  "status": "complete",
+  "seed": 42,
+  "device": "cpu",
+  "cpu_threads": 4,
+  "preprocessing": {
+    "dataset": "NASA C-MAPSS FD001",
+    "target": "uncapped_RUL",
+    "window_size": 30,
+    "random_seed": 42,
+    "feature_cols": [
+      "setting_1",
+      "setting_2",
+      "sensor_2",
+      "sensor_3",
+      "sensor_4",
+      "sensor_6",
+      "sensor_7",
+      "sensor_8",
+      "sensor_9",
+      "sensor_11",
+      "sensor_12",
+      "sensor_13",
+      "sensor_14",
+      "sensor_15",
+      "sensor_17",
+      "sensor_20",
+      "sensor_21"
+    ],
+    "dropped_constant_or_near_constant_features": [
+      "setting_3",
+      "sensor_1",
+      "sensor_5",
+      "sensor_10",
+      "sensor_16",
+      "sensor_18",
+      "sensor_19"
+    ],
+    "near_constant_std_threshold": 1e-08,
+    "x_train_shape": [
+      14207,
+      30,
+      17
+    ],
+    "x_val_shape": [
+      3524,
+      30,
+      17
+    ],
+    "train_engine_count": 80,
+    "validation_engine_count": 20
+  },
+  "target": "uncapped_RUL",
+  "clip_predictions": false,
+  "near_failure_actual_rul_max": 30,
+  "window_weighting": "one vote per window",
+  "equal_engine_weighting": "mean of per-engine MAE",
+  "hyperparameter_search": false,
+  "models": {
+    "ridge_latest": {
+      "label": "Ridge | latest readings",
+      "family": "ridge",
+      "representation": "latest",
+      "estimator": {
+        "class": "sklearn.pipeline.Pipeline",
+        "parameters": {
+          "memory": null,
+          "steps": [
+            [
+              "standardscaler",
+              {
+                "class": "sklearn.preprocessing._data.StandardScaler",
+                "parameters": {
+                  "copy": true,
+                  "with_mean": true,
+                  "with_std": true
+                }
+              }
+            ],
+            [
+              "ridge",
+              {
+                "class": "sklearn.linear_model._ridge.Ridge",
+                "parameters": {
+                  "alpha": 10.0,
+                  "copy_X": true,
+                  "fit_intercept": true,
+                  "max_iter": null,
+                  "positive": false,
+                  "random_state": null,
+                  "solver": "auto",
+                  "tol": 0.0001
+                }
+              }
+            ]
+          ],
+          "transform_input": null,
+          "verbose": false
+        }
+      },
+      "artifact": "models/ridge_latest.joblib"
+    },
+    "ridge_summary": {
+      "label": "Ridge | latest + summaries",
+      "family": "ridge",
+      "representation": "summary",
+      "estimator": {
+        "class": "sklearn.pipeline.Pipeline",
+        "parameters": {
+          "memory": null,
+          "steps": [
+            [
+              "standardscaler",
+              {
+                "class": "sklearn.preprocessing._data.StandardScaler",
+                "parameters": {
+                  "copy": true,
+                  "with_mean": true,
+                  "with_std": true
+                }
+              }
+            ],
+            [
+              "ridge",
+              {
+                "class": "sklearn.linear_model._ridge.Ridge",
+                "parameters": {
+                  "alpha": 10.0,
+                  "copy_X": true,
+                  "fit_intercept": true,
+                  "max_iter": null,
+                  "positive": false,
+                  "random_state": null,
+                  "solver": "auto",
+                  "tol": 0.0001
+                }
+              }
+            ]
+          ],
+          "transform_input": null,
+          "verbose": false
+        }
+      },
+      "artifact": "models/ridge_summary.joblib"
+    },
+    "ridge_full": {
+      "label": "Ridge | full history",
+      "family": "ridge",
+      "representation": "full",
+      "estimator": {
+        "class": "sklearn.pipeline.Pipeline",
+        "parameters": {
+          "memory": null,
+          "steps": [
+            [
+              "standardscaler",
+              {
+                "class": "sklearn.preprocessing._data.StandardScaler",
+                "parameters": {
+                  "copy": true,
+                  "with_mean": true,
+                  "with_std": true
+                }
+              }
+            ],
+            [
+              "ridge",
+              {
+                "class": "sklearn.linear_model._ridge.Ridge",
+                "parameters": {
+                  "alpha": 10.0,
+                  "copy_X": true,
+                  "fit_intercept": true,
+                  "max_iter": null,
+                  "positive": false,
+                  "random_state": null,
+                  "solver": "auto",
+                  "tol": 0.0001
+                }
+              }
+            ]
+          ],
+          "transform_input": null,
+          "verbose": false
+        }
+      },
+      "artifact": "models/ridge_full.joblib"
+    },
+    "hgb_latest": {
+      "label": "Boosted trees | latest readings",
+      "family": "hgb",
+      "representation": "latest",
+      "estimator": {
+        "class": "sklearn.ensemble._hist_gradient_boosting.gradient_boosting.HistGradientBoostingRegressor",
+        "parameters": {
+          "categorical_features": "from_dtype",
+          "early_stopping": false,
+          "interaction_cst": null,
+          "l2_regularization": 1.0,
+          "learning_rate": 0.05,
+          "loss": "squared_error",
+          "max_bins": 255,
+          "max_depth": null,
+          "max_features": 1.0,
+          "max_iter": 200,
+          "max_leaf_nodes": 15,
+          "min_samples_leaf": 20,
+          "monotonic_cst": null,
+          "n_iter_no_change": 10,
+          "quantile": null,
+          "random_state": 42,
+          "scoring": "loss",
+          "tol": 1e-07,
+          "validation_fraction": 0.1,
+          "verbose": 0,
+          "warm_start": false
+        }
+      },
+      "artifact": "models/hgb_latest.joblib"
+    },
+    "hgb_summary": {
+      "label": "Boosted trees | latest + summaries",
+      "family": "hgb",
+      "representation": "summary",
+      "estimator": {
+        "class": "sklearn.ensemble._hist_gradient_boosting.gradient_boosting.HistGradientBoostingRegressor",
+        "parameters": {
+          "categorical_features": "from_dtype",
+          "early_stopping": false,
+          "interaction_cst": null,
+          "l2_regularization": 1.0,
+          "learning_rate": 0.05,
+          "loss": "squared_error",
+          "max_bins": 255,
+          "max_depth": null,
+          "max_features": 1.0,
+          "max_iter": 200,
+          "max_leaf_nodes": 15,
+          "min_samples_leaf": 20,
+          "monotonic_cst": null,
+          "n_iter_no_change": 10,
+          "quantile": null,
+          "random_state": 42,
+          "scoring": "loss",
+          "tol": 1e-07,
+          "validation_fraction": 0.1,
+          "verbose": 0,
+          "warm_start": false
+        }
+      },
+      "artifact": "models/hgb_summary.joblib"
+    },
+    "hgb_full": {
+      "label": "Boosted trees | full history",
+      "family": "hgb",
+      "representation": "full",
+      "estimator": {
+        "class": "sklearn.ensemble._hist_gradient_boosting.gradient_boosting.HistGradientBoostingRegressor",
+        "parameters": {
+          "categorical_features": "from_dtype",
+          "early_stopping": false,
+          "interaction_cst": null,
+          "l2_regularization": 1.0,
+          "learning_rate": 0.05,
+          "loss": "squared_error",
+          "max_bins": 255,
+          "max_depth": null,
+          "max_features": 1.0,
+          "max_iter": 200,
+          "max_leaf_nodes": 15,
+          "min_samples_leaf": 20,
+          "monotonic_cst": null,
+          "n_iter_no_change": 10,
+          "quantile": null,
+          "random_state": 42,
+          "scoring": "loss",
+          "tol": 1e-07,
+          "validation_fraction": 0.1,
+          "verbose": 0,
+          "warm_start": false
+        }
+      },
+      "artifact": "models/hgb_full.joblib"
+    }
+  },
+  "reference_models": {
+    "Training mean (saved)": {
+      "source": "outputs/03_lstm_sequence_model/validation_predictions.csv",
+      "source_column": "Training mean"
+    },
+    "MLP (saved)": {
+      "source": "outputs/03_lstm_sequence_model/validation_predictions.csv",
+      "source_column": "MLP"
+    },
+    "LSTM (saved)": {
+      "source": "outputs/03_lstm_sequence_model/validation_predictions.csv",
+      "source_column": "LSTM"
+    }
+  },
+  "reference_experiment_configs": {
+    "MLP": "outputs/02_baselines_and_first_neural_network/experiment_config.json",
+    "LSTM": "outputs/03_lstm_sequence_model/experiment_config.json"
+  },
+  "feature_definitions": "feature_definitions.json",
+  "example_validation_engine": 7,
+  "example_engine_selection": "lowest validation engine ID, independent of results",
+  "source_sha256": {
+    "data/processed/X_train.npy": "93bf4e0d0edf608b5af5ef7c6be34e39e9a265ff4cafae35cfa8bbd9009e62b6",
+    "data/processed/y_train.npy": "913ba3ca9f31a211829524dc115f7f680d924dbbb500709ac40ef5bf9f6a5c47",
+    "data/processed/X_val.npy": "32c10b4b775c938ae7bcc789230106abd9577c9637202d5587c67d1e4afe9093",
+    "data/processed/y_val.npy": "1fdcefab996dbe0c7f207d31c6968da99d20ecf8d81ce31c96fb692bd4b87070",
+    "data/processed/train_cycles.npy": "4e1b2d35f3b1968eb50174174fbe36e554598595e9530e59bc6b6965ff0b4f30",
+    "data/processed/val_cycles.npy": "86e0551bda59427a9f6bda137b0fdd35d79edb15cf7f08d36846224bf2defb6e",
+    "data/processed/train_window_engines.npy": "df82ee361bd4ac115e2c4bb63cf9504ab595290ba457e6b350428339f480bbe5",
+    "data/processed/val_window_engines.npy": "598827a27b665c181ffad80d1a318a7fe8e1ca67b2f92694d8171265c87f06b3",
+    "data/processed/train_engines.npy": "e943830ad5fc7cb7ecb340d2136001383cf62ca2e830c2b0d0109adecc48dc6e",
+    "data/processed/val_engines.npy": "30faba1962cd69e98f86e9e3fc3094cc4e089ea76366c427d1a108d00f728345",
+    "data/processed/preprocessing_metadata.json": "89f6329d83b926460e2b6ebcd12282da801584e4cead0cde1f25653444011750",
+    "data/processed/scaler.joblib": "a60a5d50e4da85d38a270076bb79e3761bd6b9391d65ef40664f34660422e9bf",
+    "outputs/02_baselines_and_first_neural_network/experiment_config.json": "deae93b10fa3ee1875d03fdaa0d155c6403acd6727afff3f917668051882440b",
+    "outputs/02_baselines_and_first_neural_network/validation_predictions.csv": "1eccf9146844a3236f56e28d83c73bfe74c3c848851752e27f4d821e98ead13b",
+    "outputs/02_baselines_and_first_neural_network/validation_metrics.csv": "82ab14feb1888a5f3f83b0a9adf4f86f9844109cf2aaec6e18448e0ea2d9812c",
+    "outputs/03_lstm_sequence_model/experiment_config.json": "10c80eec00dfcda97b68807dbe035adcbeba8e4f9e14397c9e0decb752a105e1",
+    "outputs/03_lstm_sequence_model/validation_predictions.csv": "cb44ac0112d63df1b4242f655ac6c5983d4d4ae395a6dfe3980b10f72ce7ae28",
+    "outputs/03_lstm_sequence_model/validation_metrics.csv": "f5d1f03fb70ea78d5d7cef2fba9699ea1de4457606fe94508bc04f2daa780e82"
+  },
+  "notebook_source_sha256": "6f262596942ad869ffd16d15b0494439aa8581717afa32c37db5cd465b842e09",
+  "versions": {
+    "python": "3.13.15",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "sklearn": "1.9.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "joblib": "1.6.0",
+    "nbformat": "5.11.1",
+    "threadpoolctl": "3.7.0"
+  }
+}

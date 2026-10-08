@@ -1,0 +1,81 @@
+engine_id,Family,Candidate,Reference,MAE difference (cycles)
+7,ridge,Ridge | latest + summaries,Ridge | latest readings,-0.5306092264048203
+9,ridge,Ridge | latest + summaries,Ridge | latest readings,-1.0097776333904278
+12,ridge,Ridge | latest + summaries,Ridge | latest readings,7.806524720581521
+13,ridge,Ridge | latest + summaries,Ridge | latest readings,-0.9902429727691313
+14,ridge,Ridge | latest + summaries,Ridge | latest readings,-4.230955497035632
+15,ridge,Ridge | latest + summaries,Ridge | latest readings,-16.733924689574053
+20,ridge,Ridge | latest + summaries,Ridge | latest readings,-6.803159692936742
+23,ridge,Ridge | latest + summaries,Ridge | latest readings,2.908104934869897
+36,ridge,Ridge | latest + summaries,Ridge | latest readings,1.8142716630675988
+37,ridge,Ridge | latest + summaries,Ridge | latest readings,-1.210250415920882
+42,ridge,Ridge | latest + summaries,Ridge | latest readings,-5.329928932657312
+48,ridge,Ridge | latest + summaries,Ridge | latest readings,-5.277704263400583
+50,ridge,Ridge | latest + summaries,Ridge | latest readings,-0.09975290681136961
+54,ridge,Ridge | latest + summaries,Ridge | latest readings,-0.6242653739856543
+65,ridge,Ridge | latest + summaries,Ridge | latest readings,-15.987244491719864
+66,ridge,Ridge | latest + summaries,Ridge | latest readings,-6.0959829321983925
+67,ridge,Ridge | latest + summaries,Ridge | latest readings,-4.1285347622831665
+78,ridge,Ridge | latest + summaries,Ridge | latest readings,-9.842841303318554
+86,ridge,Ridge | latest + summaries,Ridge | latest readings,-2.0460836048785893
+91,ridge,Ridge | latest + summaries,Ridge | latest readings,3.1660200895292387
+7,ridge,Ridge | full history,Ridge | latest readings,2.3418909821899128
+9,ridge,Ridge | full history,Ridge | latest readings,1.2719446841026496
+12,ridge,Ridge | full history,Ridge | latest readings,6.711755040355904
+13,ridge,Ridge | full history,Ridge | latest readings,1.3556355554704922
+14,ridge,Ridge | full history,Ridge | latest readings,-2.2867589600431053
+15,ridge,Ridge | full history,Ridge | latest readings,-12.271048238927534
+20,ridge,Ridge | full history,Ridge | latest readings,-2.6717206662287154
+23,ridge,Ridge | full history,Ridge | latest readings,0.4332165149754239
+36,ridge,Ridge | full history,Ridge | latest readings,0.5358500679638336
+37,ridge,Ridge | full history,Ridge | latest readings,-0.7892084286528522
+42,ridge,Ridge | full history,Ridge | latest readings,-5.078030956119321
+48,ridge,Ridge | full history,Ridge | latest readings,-5.590465562062608
+50,ridge,Ridge | full history,Ridge | latest readings,2.4294029194306184
+54,ridge,Ridge | full history,Ridge | latest readings,-0.35279057633356814
+65,ridge,Ridge | full history,Ridge | latest readings,-10.862442402127222
+66,ridge,Ridge | full history,Ridge | latest readings,-10.639777564886215
+67,ridge,Ridge | full history,Ridge | latest readings,-4.236691141084293
+78,ridge,Ridge | full history,Ridge | latest readings,-7.709385526198172
+86,ridge,Ridge | full history,Ridge | latest readings,-4.126671132355916
+91,ridge,Ridge | full history,Ridge | latest readings,5.4220961066498905
+7,hgb,Boosted trees | latest + summaries,Boosted trees | latest readings,-0.17156725773706327
+9,hgb,Boosted trees | latest + summaries,Boosted trees | latest readings,1.7955703638496097
+12,hgb,Boosted trees | latest + summaries,Boosted trees | latest readings,4.211443582730759
+13,hgb,Boosted trees | latest + summaries,Boosted trees | latest readings,5.460428473260443
+14,hgb,Boosted trees | latest + summaries,Boosted trees | latest readings,-2.5347665984316237
+15,hgb,Boosted trees | latest + summaries,Boosted trees | latest readings,-14.63828829711991
+20,hgb,Boosted trees | latest + summaries,Boosted trees | latest readings,-9.877358709883396
+23,hgb,Boosted trees | latest + summaries,Boosted trees | latest readings,1.0303440000042023
+36,hgb,Boosted trees | latest + summaries,Boosted trees | latest readings,1.0453510221968152
+37,hgb,Boosted trees | latest + summaries,Boosted trees | latest readings,-1.364618829548597
+42,hgb,Boosted trees | latest + summaries,Boosted trees | latest readings,-8.109783298203343
+48,hgb,Boosted trees | latest + summaries,Boosted trees | latest readings,-0.8650840091652459
+50,hgb,Boosted trees | latest + summaries,Boosted trees | latest readings,5.498097451466053
+54,hgb,Boosted trees | latest + summaries,Boosted trees | latest readings,5.227818577266053
+65,hgb,Boosted trees | latest + summaries,Boosted trees | latest readings,-26.984846664231757
+66,hgb,Boosted trees | latest + summaries,Boosted trees | latest readings,-13.375024758546196
+67,hgb,Boosted trees | latest + summaries,Boosted trees | latest readings,-11.357747320570844
+78,hgb,Boosted trees | latest + summaries,Boosted trees | latest readings,-9.803833078553522
+86,hgb,Boosted trees | latest + summaries,Boosted trees | latest readings,-10.033658969929455
+91,hgb,Boosted trees | latest + summaries,Boosted trees | latest readings,-0.7216607520066685
+7,hgb,Boosted trees | full history,Boosted trees | latest readings,3.4771997945291275
+9,hgb,Boosted trees | full history,Boosted trees | latest readings,3.2863196953679825
+12,hgb,Boosted trees | full history,Boosted trees | latest readings,1.1153511297849157
+13,hgb,Boosted trees | full history,Boosted trees | latest readings,5.167646981721035
+14,hgb,Boosted trees | full history,Boosted trees | latest readings,-3.482678897964578
+15,hgb,Boosted trees | full history,Boosted trees | latest readings,-8.41687361508719
+20,hgb,Boosted trees | full history,Boosted trees | latest readings,-4.473907610423385
+23,hgb,Boosted trees | full history,Boosted trees | latest readings,-0.14015682636272686
+36,hgb,Boosted trees | full history,Boosted trees | latest readings,-0.31730008950930433
+37,hgb,Boosted trees | full history,Boosted trees | latest readings,-1.4274956589778398
+42,hgb,Boosted trees | full history,Boosted trees | latest readings,-4.408149613927421
+48,hgb,Boosted trees | full history,Boosted trees | latest readings,0.08654777746398779
+50,hgb,Boosted trees | full history,Boosted trees | latest readings,2.297291107963085
+54,hgb,Boosted trees | full history,Boosted trees | latest readings,-0.10636634690004954
+65,hgb,Boosted trees | full history,Boosted trees | latest readings,-14.787643460862618
+66,hgb,Boosted trees | full history,Boosted trees | latest readings,-4.733808515195133
+67,hgb,Boosted trees | full history,Boosted trees | latest readings,5.201988272193304
+78,hgb,Boosted trees | full history,Boosted trees | latest readings,-6.455006999484565
+86,hgb,Boosted trees | full history,Boosted trees | latest readings,-0.8133344592856702
+91,hgb,Boosted trees | full history,Boosted trees | latest readings,0.4979947812811254

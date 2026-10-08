@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "checks": [
+    "engine separation",
+    "source hashes",
+    "prediction alignment",
+    "feature ordering and shapes",
+    "constant and linear slope examples",
+    "training-only Ridge scalers",
+    "boosting without automatic early stopping",
+    "six model reloads",
+    "independent saved metric calculations",
+    "within-family and per-engine comparisons",
+    "unchanged upstream inputs"
+  ],
+  "model_reload_max_absolute_differences": {
+    "ridge_latest": 2.842170943040401e-14,
+    "ridge_summary": 5.684341886080802e-14,
+    "ridge_full": 2.842170943040401e-14,
+    "hgb_latest": 2.842170943040401e-14,
+    "hgb_summary": 5.684341886080802e-14,
+    "hgb_full": 2.842170943040401e-14
+  },
+  "visual_review": {
+    "status": "passed",
+    "reviewed_figures": [
+      "engine_trajectory.png",
+      "overall_comparison.png",
+      "per_engine_history_differences.png",
+      "rul_range_errors.png",
+      "worked_window.png"
+    ],
+    "scope": "All five exported figures inspected for legible labels, appropriate scales, alignment, and consistency with saved results; full notebook browser rendering was not available."
+  },
+  "existing_project_files_unchanged": true,
+  "saved_notebook_schema_valid": true,
+  "executed_code_cells": 17
+}

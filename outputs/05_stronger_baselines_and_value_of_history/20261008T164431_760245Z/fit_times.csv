@@ -1,0 +1,7 @@
+Model,Columns,Fit seconds
+Ridge | latest readings,17,0.06028582795988768
+Ridge | latest + summaries,68,0.03105249290820211
+Ridge | full history,510,0.20689508190844208
+Boosted trees | latest readings,17,0.42077457904815674
+Boosted trees | latest + summaries,68,0.6940850300015882
+Boosted trees | full history,510,2.962535595986992

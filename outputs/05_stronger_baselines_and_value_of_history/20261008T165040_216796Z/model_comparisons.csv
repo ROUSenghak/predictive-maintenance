@@ -1,0 +1,5 @@
+Family,Candidate,Reference,RMSE difference (cycles),RMSE reduction (%),MAE difference (cycles),Equal-engine MAE difference (cycles),Near-failure MAE difference (cycles),Engines with lower MAE,Engines
+ridge,Ridge | latest + summaries,Ridge | latest readings,-3.97724686208651,10.543168552041855,-3.5071724589624544,-3.2623168645618454,-2.0257830692510908,16,20
+ridge,Ridge | full history,Ridge | latest readings,-2.9074084668230356,7.7071649254549355,-2.616877513138679,-2.3056599641940396,-0.6346928484984851,12,20
+hgb,Boosted trees | latest + summaries,Boosted trees | latest readings,-5.706700839215344,14.980443723388328,-4.591796186566313,-4.278459253657684,-2.9079255106738007,13,20
+hgb,Boosted trees | full history,Boosted trees | latest readings,-1.7713363170748266,4.649867718802994,-1.1270661847580392,-1.4216191276837962,-0.686133232976327,12,20
