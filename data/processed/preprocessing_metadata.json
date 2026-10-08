@@ -1,0 +1,47 @@
+{
+  "dataset": "NASA C-MAPSS FD001",
+  "target": "uncapped_RUL",
+  "window_size": 30,
+  "random_seed": 42,
+  "feature_cols": [
+    "setting_1",
+    "setting_2",
+    "sensor_2",
+    "sensor_3",
+    "sensor_4",
+    "sensor_6",
+    "sensor_7",
+    "sensor_8",
+    "sensor_9",
+    "sensor_11",
+    "sensor_12",
+    "sensor_13",
+    "sensor_14",
+    "sensor_15",
+    "sensor_17",
+    "sensor_20",
+    "sensor_21"
+  ],
+  "dropped_constant_or_near_constant_features": [
+    "setting_3",
+    "sensor_1",
+    "sensor_5",
+    "sensor_10",
+    "sensor_16",
+    "sensor_18",
+    "sensor_19"
+  ],
+  "near_constant_std_threshold": 1e-08,
+  "x_train_shape": [
+    14207,
+    30,
+    17
+  ],
+  "x_val_shape": [
+    3524,
+    30,
+    17
+  ],
+  "train_engine_count": 80,
+  "validation_engine_count": 20
+}
