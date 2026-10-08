@@ -1,0 +1,80 @@
+{
+  "seed": 42,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "max_epochs": 40,
+  "patience": 7,
+  "selected_epoch": 29,
+  "mlp_hidden_sizes": [
+    64,
+    32
+  ],
+  "ridge_alpha": 10.0,
+  "constant_prediction": 94.33307647705078,
+  "preprocessing": {
+    "dataset": "NASA C-MAPSS FD001",
+    "target": "uncapped_RUL",
+    "window_size": 30,
+    "random_seed": 42,
+    "feature_cols": [
+      "setting_1",
+      "setting_2",
+      "sensor_2",
+      "sensor_3",
+      "sensor_4",
+      "sensor_6",
+      "sensor_7",
+      "sensor_8",
+      "sensor_9",
+      "sensor_11",
+      "sensor_12",
+      "sensor_13",
+      "sensor_14",
+      "sensor_15",
+      "sensor_17",
+      "sensor_20",
+      "sensor_21"
+    ],
+    "dropped_constant_or_near_constant_features": [
+      "setting_3",
+      "sensor_1",
+      "sensor_5",
+      "sensor_10",
+      "sensor_16",
+      "sensor_18",
+      "sensor_19"
+    ],
+    "near_constant_std_threshold": 1e-08,
+    "x_train_shape": [
+      14207,
+      30,
+      17
+    ],
+    "x_val_shape": [
+      3524,
+      30,
+      17
+    ],
+    "train_engine_count": 80,
+    "validation_engine_count": 20
+  },
+  "device": "cuda",
+  "versions": {
+    "python": "3.13.15",
+    "numpy": "2.5.3",
+    "sklearn": "1.9.1",
+    "torch": "2.14.1+cu130"
+  },
+  "source_sha256": {
+    "data/processed/X_train.npy": "93bf4e0d0edf608b5af5ef7c6be34e39e9a265ff4cafae35cfa8bbd9009e62b6",
+    "data/processed/y_train.npy": "913ba3ca9f31a211829524dc115f7f680d924dbbb500709ac40ef5bf9f6a5c47",
+    "data/processed/X_val.npy": "32c10b4b775c938ae7bcc789230106abd9577c9637202d5587c67d1e4afe9093",
+    "data/processed/y_val.npy": "1fdcefab996dbe0c7f207d31c6968da99d20ecf8d81ce31c96fb692bd4b87070",
+    "data/processed/train_window_engines.npy": "df82ee361bd4ac115e2c4bb63cf9504ab595290ba457e6b350428339f480bbe5",
+    "data/processed/val_window_engines.npy": "598827a27b665c181ffad80d1a318a7fe8e1ca67b2f92694d8171265c87f06b3",
+    "data/processed/train_cycles.npy": "4e1b2d35f3b1968eb50174174fbe36e554598595e9530e59bc6b6965ff0b4f30",
+    "data/processed/val_cycles.npy": "86e0551bda59427a9f6bda137b0fdd35d79edb15cf7f08d36846224bf2defb6e",
+    "data/processed/preprocessing_metadata.json": "89f6329d83b926460e2b6ebcd12282da801584e4cead0cde1f25653444011750",
+    "data/processed/scaler.joblib": "a60a5d50e4da85d38a270076bb79e3761bd6b9391d65ef40664f34660422e9bf"
+  }
+}
