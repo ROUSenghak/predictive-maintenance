@@ -1,0 +1,10 @@
+{
+  "windows": 3395,
+  "engines": 20,
+  "mae": 23.523812771129982,
+  "rmse": 36.56141792395931,
+  "equal_engine_mae": 22.850664451022475,
+  "near_failure_mae": 4.498272185501064,
+  "signed_error": 4.83512820690821,
+  "negative_predictions": 0
+}

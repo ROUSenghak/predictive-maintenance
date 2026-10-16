@@ -1,0 +1,78 @@
+Mode: full | initialization seeds: (42, 43, 44)
+{'python': '3.13.15', 'numpy': '2.5.3', 'pandas': '3.0.6', 'sklearn': '1.9.1', 'torch': '2.14.1+cpu', 'matplotlib': '3.11.2'}
+{'device': 'cpu', 'threads': 4, 'platform': 'Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.39', 'gpu': None}
+              File  Available  Read here
+0  train_FD001.txt       True       True
+1   test_FD001.txt       True      False
+2    RUL_FD001.txt       True      False
+Source: /home/onyxia/work/predictive-maintenance/data/raw/cmapss_data/train_FD001.txt | SHA-256: 963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8
+Integrity passed: 20631 rows; 100 engines; no missing/duplicate rows.
+       Lifetime (cycles)
+count             100.00
+mean              206.31
+std                46.34
+min               128.00
+25%               177.00
+50%               199.00
+75%               229.25
+max               362.00
+   Fold  ...                              Validation engine IDs
+0     1  ...  [1, 5, 11, 13, 19, 23, 31, 32, 34, 40, 45, 46,...
+1     2  ...  [6, 10, 12, 16, 17, 27, 29, 36, 41, 43, 48, 56...
+2     3  ...  [4, 7, 8, 9, 14, 18, 20, 25, 26, 28, 35, 37, 3...
+3     4  ...  [33, 42, 44, 47, 49, 51, 55, 57, 58, 59, 60, 6...
+4     5  ...  [2, 3, 15, 21, 22, 24, 30, 38, 52, 53, 61, 64,...
+
+[5 rows x 6 columns]
+Feature extraction passed constant, linear, standard-deviation, and ordering checks.
+LSTM architecture and known-answer metrics passed.
+Fold 1/5: preparing disjoint engine groups.
+  Seed 42: inner search 2 epochs; refit 1; fit time 3.1s.
+Fold 1 complete: 3,490 held-out windows.
+DIAGNOSTIC ONLY — NOT RESEARCH RESULTS | elapsed 0.08 minutes | 3,490 distinct windows
+   fold  seed  selected_epoch  visited_epochs  best_inner_rmse
+0     1    42               1               2           31.531
+ORIGINAL SMOKE PASSED
+Fold 1/5: preparing disjoint engine groups.
+  Seed 42: inner search 8 epochs; refit 1; fit time 7.4s.
+  Seed 43: inner search 9 epochs; refit 2; fit time 9.1s.
+  Seed 44: inner search 9 epochs; refit 2; fit time 9.3s.
+Fold 1 complete: 3,490 held-out windows.
+Fold 2/5: preparing disjoint engine groups.
+  Seed 42: inner search 8 epochs; refit 1; fit time 7.3s.
+  Seed 43: inner search 8 epochs; refit 1; fit time 7.2s.
+  Seed 44: inner search 12 epochs; refit 5; fit time 13.7s.
+Fold 2 complete: 3,711 held-out windows.
+Fold 3/5: preparing disjoint engine groups.
+  Seed 42: inner search 10 epochs; refit 3; fit time 10.8s.
+  Seed 43: inner search 13 epochs; refit 6; fit time 16.2s.
+  Seed 44: inner search 15 epochs; refit 8; fit time 19.3s.
+Fold 3 complete: 3,329 held-out windows.
+Fold 4/5: preparing disjoint engine groups.
+  Seed 42: inner search 9 epochs; refit 2; fit time 9.2s.
+  Seed 43: inner search 11 epochs; refit 4; fit time 12.6s.
+  Seed 44: inner search 8 epochs; refit 1; fit time 7.6s.
+Fold 4 complete: 3,490 held-out windows.
+Fold 5/5: preparing disjoint engine groups.
+  Seed 42: inner search 8 epochs; refit 1; fit time 7.5s.
+  Seed 43: inner search 11 epochs; refit 4; fit time 12.1s.
+  Seed 44: inner search 9 epochs; refit 2; fit time 9.0s.
+Fold 5 complete: 3,711 held-out windows.
+FULL FIVE-FOLD EXPERIMENT | elapsed 2.82 minutes | 17,731 distinct windows
+    fold  seed  selected_epoch  visited_epochs  best_inner_rmse
+0      1    42               1               8           31.531
+1      1    43               2               9           29.715
+2      1    44               2               9           30.898
+3      2    42               1               8           46.412
+4      2    43               1               8           46.138
+5      2    44               5              12           43.577
+6      3    42               3              10           33.995
+7      3    43               6              13           33.153
+8      3    44               8              15           38.310
+9      4    42               2               9           31.982
+10     4    43               4              11           33.641
+11     4    44               1               8           34.626
+12     5    42               1               8           30.768
+13     5    43               4              11           30.164
+14     5    44               2               9           28.895
+ORIGINAL FULL REPRODUCTION PASSED

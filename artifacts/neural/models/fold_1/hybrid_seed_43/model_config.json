@@ -1,0 +1,28 @@
+{
+  "kind": "hybrid",
+  "seed": 43,
+  "selected_epoch": 2,
+  "neural": {
+    "architectures": [
+      "lstm",
+      "mlp",
+      "hybrid"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "order_seed": 42,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "max_epochs": 40,
+    "patience": 7,
+    "gradient_clip": 1.0,
+    "device": "cpu",
+    "threads": 4
+  },
+  "target_mean": 94.75289916992188,
+  "target_scale": 62.77399826049805,
+  "summary_scaling": "fit only on current training windows"
+}

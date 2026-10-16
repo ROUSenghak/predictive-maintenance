@@ -1,0 +1,37 @@
+[
+  {
+    "notebook_html": "07_audit_and_reproducible_baseline.html",
+    "title": "07 \u2014 Can the inherited baseline be trusted and repeated?",
+    "tables": 3,
+    "images": 0,
+    "images_loaded": true
+  },
+  {
+    "notebook_html": "08_temporal_information_ablation.html",
+    "title": "08 \u2014 How much temporal information do compact features capture?",
+    "tables": 2,
+    "images": 2,
+    "images_loaded": true
+  },
+  {
+    "notebook_html": "09_controlled_neural_comparison.html",
+    "title": "09 \u2014 Do explicit trends help a recurrent model enough to justify its cost?",
+    "tables": 5,
+    "images": 1,
+    "images_loaded": true
+  },
+  {
+    "notebook_html": "10_reliability_and_warning_replay.html",
+    "title": "10 \u2014 When are predictions useful for a maintenance warning?",
+    "tables": 4,
+    "images": 3,
+    "images_loaded": true
+  },
+  {
+    "notebook_html": "11_frozen_test_and_demonstration.html",
+    "title": "11 \u2014 What does the frozen procedure achieve on official endpoints?",
+    "tables": 1,
+    "images": 0,
+    "images_loaded": true
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "method": "LSTM seed mean +/- 1.96 sample seed SD; uncalibrated diagnostic",
+  "window_coverage": 0.4335344876205516,
+  "equal_engine_coverage": 0.4428765127620958,
+  "mean_width": 37.042173916277925,
+  "nominal_coverage_claim": null
+}

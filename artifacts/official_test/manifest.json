@@ -1,0 +1,49 @@
+{
+  "status": "complete",
+  "started_utc": "2026-10-16T11:17:28.806579+00:00",
+  "environment": {
+    "python": "3.13.15",
+    "platform": "Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.39",
+    "packages": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "torch": "2.14.1+cpu",
+      "matplotlib": "3.11.2",
+      "joblib": "1.6.0",
+      "threadpoolctl": "3.7.0"
+    },
+    "device": "cpu",
+    "threads": 4
+  },
+  "training_sha256": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8",
+  "code_sha256": {
+    "src/fd001/__init__.py": "7c77c36960aa233b036489c7cb3cb7ffd59e05cdc4621b08c7cd24625416bc41",
+    "src/fd001/artifacts.py": "9f4edd296f31ec5a2b12ecea9077820670596a5404ea48699500f8d8fc5a329c",
+    "src/fd001/cli.py": "26f3d72fc3327d4d45d4f1d29b0bb4a450f94dee9ca9ef95e3a08283a5749342",
+    "src/fd001/data.py": "9f9c37213779ae2c957890e007b5d84db80403de211e0a1d1a58d5ac0cb840c6",
+    "src/fd001/evaluation.py": "04e426f226b9f8eb4f970cae7be587bc2cd23098b5261580e12d6617cce62352",
+    "src/fd001/experiments.py": "0989ea67b1f1549f653e6d6581f46eb680e637198a6e8c049f3d95cf033916e1",
+    "src/fd001/features.py": "d7e56e3e90bc6c51fe2eba74018c926b5546bfa2a54b9116dc1866b0eecd05a2",
+    "src/fd001/final_procedure.py": "eaa3b4065738263325646f0a6219b1f04973d9285439836bb876bbb3f56c4264",
+    "src/fd001/models.py": "e5e013457fd5e3a22ea520f3b6b465d41716e876950fa14ba8d5a603db08c6b7",
+    "src/fd001/preprocessing.py": "7718599d549f0ee7cc90197e8608eb81e65dee6c24a354af27bf4f1fdd43d460",
+    "src/fd001/splitting.py": "1157d2596d88a00b82bd410ddebfe9a606674bd5c8e6e02339228a6dca3711ff",
+    "src/fd001/training.py": "c4dae5a04ce18310d02e1d1747933a2a2e6f957c9b3a57a1d924db408e2183d8",
+    "src/fd001/uncertainty.py": "1d4411c59fc329144a33fbe36fe80b445c5dde6f0f4a76dac56ead9a8d2e7b97",
+    "src/fd001/warnings.py": "e6e7fa5444950f76559cbe29dba2777b5fc899d40c6268dc9fd38ceeb6637770"
+  },
+  "config_sha256": "7346cf2cfe973612fcbe3c331acc92918e55f9b089ff7adb47b4b165d0b1a054",
+  "git_head": "16ea6df36677f05471451b8722850fc2e1bcd1ee",
+  "official_test_read": true,
+  "elapsed_seconds": 0.31757865007966757,
+  "completed_utc": "2026-10-16T11:17:29.122564+00:00",
+  "artifacts_sha256": {
+    "access_record.json": "4c378ab33905b39d7a5af501b22bd865aaad7a35ecf1f4a817592169c63aed77",
+    "config.json": "7346cf2cfe973612fcbe3c331acc92918e55f9b089ff7adb47b4b165d0b1a054",
+    "metrics.json": "d23a3252bc2e5915d44d4abcec1cffe6e157189e18f32d0e3c9b6834b863ea50",
+    "predictions.csv": "7bcff4e856c619ce7edfdbfd7152fa707d1c897a83d5f6cc9928669b8be69037",
+    "predictions_before_labels.csv": "235995ffdb9f807124e3a86c6fd4168c579dec5788dfa68fdacb1e7967ff8c98"
+  }
+}

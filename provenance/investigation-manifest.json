@@ -1,0 +1,26 @@
+{
+  "archive_sha256": "c4631fe75ae7728f3ba9f5dadebdc0196abce00154795feb26dbb903fac95b58",
+  "classification": "supplied exploratory evidence, different runtime; never pooled with fresh runs",
+  "files": {
+    "train_FD001.txt": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8",
+    "run_ablation.py": "6474492024ca78f88cb515c9e096fcbcda0b0536df67d8d1c6e15779c0077af8",
+    "run_diagnostics.py": "702c793c3a5cb431ac2dabef7da0d87d61187b3e0ef7a80f3f06ffb36e94fd99",
+    "README.md": "a977e55fa7e180605a1b6ca4c1c2d1830d9ae1a33ab48e1ea131a1078d61ddef",
+    "paired_intervals.csv": "f279c53f50106f5c0fb0b79e48208fe36f58f0e73320b1f05846042b21f7acc8",
+    "audit_record.json": "20bc6bd3e57ff318281d1d5222d59f075326737398bbbe8fbb1ea38f12232410",
+    "requirements.txt": "0c12455a367051966068d1b39cb98d131aaeaf7fec18824797b65f1b64f1f45e",
+    "all_model_summary.csv": "1439e0e165dc0ea308a1d1767f64b74c161e5e8d8795ff131120e7b2ffea3ea5",
+    "naive_uncertainty.csv": "9b118bdb0e47b94539eff1d0018d5008f3e8ecb6ea46fecf13920ff490c5c95f",
+    "all_fold_metrics.csv": "7913659761d6c07728f8677839a430ccea012fda42d4445eefca8f756b306f7e",
+    "oof_diagnostics.csv": "7565238c3ab4adb4d673047267d80a17d43fc08b34c2e636e931a6f68bc7c924",
+    "ablation_results/predictions.csv": "ca2c835f8595cb1650560aa9ad765d449ea42f5da2ac7a09a24645e4ca652c75",
+    "ablation_results/configuration.json": "804b7c7a32bee4474a5741a8f81ad3725a8cc840f69db79d64fa6d06f4bfc7ab",
+    "ablation_results/fold_metrics.csv": "5a7032420dc98e751e5bb99ef8b9a17c88e8b6fbda5c570c206d86819b98efde",
+    "ablation_results/paired_intervals.csv": "f2606b9bc92c2e25d9ea9128dcb43bdbc514381ce8f3835bac33b053fb941a9a",
+    "ablation_results/summary.csv": "718f0e02ad300d1ad015f4c4f84a7082f12f47a361681d915146aac15351304d",
+    "order_control_results/predictions.csv": "957962d98b01b68dffd6ac8816cff2495b65e0db217707294ae68db220771c09",
+    "order_control_results/configuration.json": "6840a84d8a9543fb43f8fc63856640e5994c4be46bedebec65f41456948dbc50",
+    "order_control_results/fold_metrics.csv": "2bbf548151412356c95c966ba2a20239413684d16318f6398f320b7888e4e6e7",
+    "order_control_results/summary.csv": "b1e7bf17fcbeb9dfc667ef4ad528b08a5582b54075f9031cd68e1408aa33641c"
+  }
+}

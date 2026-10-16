@@ -1,0 +1,28 @@
+{
+  "kind": "mlp",
+  "seed": 42,
+  "selected_epoch": 8,
+  "neural": {
+    "architectures": [
+      "lstm",
+      "mlp",
+      "hybrid"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "order_seed": 42,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "max_epochs": 40,
+    "patience": 7,
+    "gradient_clip": 1.0,
+    "device": "cpu",
+    "threads": 4
+  },
+  "target_mean": 94.38375091552734,
+  "target_scale": 61.608394622802734,
+  "summary_scaling": "fit only on current training windows"
+}

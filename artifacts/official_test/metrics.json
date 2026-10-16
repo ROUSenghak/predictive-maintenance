@@ -1,0 +1,15 @@
+{
+  "windows": 100,
+  "engines": 100,
+  "mae": 20.111384596904895,
+  "rmse": 30.70785084548438,
+  "equal_engine_mae": 20.111384596904895,
+  "near_failure_mae": 4.634721296449756,
+  "signed_error": 14.815440390445717,
+  "negative_predictions": 0,
+  "nasa_asymmetric_score_sum": 1312520.0382315957,
+  "short_histories": 0,
+  "target": "uncapped_RUL",
+  "sampling": "one last observed endpoint per official test engine",
+  "warning_replay": "unavailable: trajectories are truncated"
+}

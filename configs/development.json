@@ -1,0 +1,105 @@
+{
+  "dataset": "FD001",
+  "window": 30,
+  "target": "uncapped_RUL",
+  "clip_predictions": false,
+  "outer_seed": 42,
+  "inner_seed": 1042,
+  "bootstrap_seed": 2042,
+  "bootstrap_draws": 10000,
+  "representations": [
+    "latest",
+    "mean_only",
+    "latest_mean",
+    "latest_mean_std",
+    "latest_mean_slope",
+    "summary",
+    "mean_slope",
+    "flattened"
+  ],
+  "shuffle_seeds": [
+    3042,
+    3043,
+    3044
+  ],
+  "hgb": {
+    "loss": "squared_error",
+    "learning_rate": 0.05,
+    "max_iter": 200,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 42
+  },
+  "neural": {
+    "architectures": [
+      "lstm",
+      "mlp",
+      "hybrid"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "order_seed": 42,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "max_epochs": 40,
+    "patience": 7,
+    "gradient_clip": 1.0,
+    "device": "cpu",
+    "threads": 4
+  },
+  "selection": {
+    "primary": "equal_engine_mae",
+    "simplicity_tolerance_cycles": 0.5,
+    "priority": [
+      "mean_slope",
+      "latest",
+      "mean_only",
+      "latest_mean",
+      "latest_mean_std",
+      "latest_mean_slope",
+      "summary",
+      "flattened",
+      "mlp",
+      "lstm",
+      "hybrid"
+    ],
+    "neural_final_seed": 42,
+    "caveat": "engineering tolerance, not an equivalence test"
+  },
+  "reliability": {
+    "split_seed": 5042,
+    "train_engines": 60,
+    "calibration_engines": 20,
+    "evaluation_engines": 20,
+    "alpha": 0.1,
+    "endpoint_seed": 6042,
+    "primary_target": "simultaneous coverage of all cycles >=30 for one new complete engine trajectory",
+    "secondary_target": "one uniformly sampled eligible endpoint per engine, retrospective sampling rule",
+    "primary_score": "maximum absolute residual per engine",
+    "secondary_score": "absolute residual at the sampled endpoint",
+    "inference_band": "unclipped prediction +/- trajectory quantile; empirical research band only",
+    "coverage_claim": "empirical only: all 100 development engines historically reused for procedure selection"
+  },
+  "warning": {
+    "threshold_cycles": 30,
+    "consecutive_cycles": 3,
+    "latching": true,
+    "minimum_real_history": 30,
+    "minimum_timely_lead": 10,
+    "premature_lead_above": 60,
+    "missed": "no warning before the failure cycle",
+    "rule_input": "point prediction only; interval does not authorize a safety claim"
+  },
+  "short_history": "left-pad with first observed measurement for endpoint prediction; warn only after 30 real cycles",
+  "test_metrics": [
+    "MAE",
+    "RMSE",
+    "NASA asymmetric sum"
+  ],
+  "created_utc": "2026-10-16T11:03:29.043280+00:00"
+}

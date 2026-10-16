@@ -1,0 +1,37 @@
+[
+  {
+    "source": "outputs/02_baselines_and_first_neural_network",
+    "source_hash_failures": [],
+    "metric_failures": [],
+    "rows": 3524,
+    "unique_keys": true
+  },
+  {
+    "source": "outputs/03_lstm_sequence_model",
+    "source_hash_failures": [],
+    "metric_failures": [],
+    "rows": 3524,
+    "unique_keys": true
+  },
+  {
+    "source": "outputs/04_age_and_sensor_comparison",
+    "source_hash_failures": [],
+    "metric_failures": [],
+    "rows": 3524,
+    "unique_keys": true
+  },
+  {
+    "source": "outputs/05_stronger_baselines_and_value_of_history/20261008T164431_760245Z",
+    "source_hash_failures": [],
+    "metric_failures": [],
+    "rows": 3524,
+    "unique_keys": true
+  },
+  {
+    "source": "outputs/05_stronger_baselines_and_value_of_history/20261008T165040_216796Z",
+    "source_hash_failures": [],
+    "metric_failures": [],
+    "rows": 3524,
+    "unique_keys": true
+  }
+]

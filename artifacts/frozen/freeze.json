@@ -1,0 +1,47 @@
+{
+  "frozen_utc": "2026-10-16T11:17:13.425183+00:00",
+  "source_reliability_manifest_sha256": "bd6dc3dab470caaa41009d0997c64723f17a681207125050d5b97965741dbf45",
+  "frozen_artifacts_sha256": {
+    "config.json": "33e35e485324bf17c902398c77045eec2ed222420274b3a6031d77b852d6e843",
+    "selection.json": "b8a7fc061d98b3a994fa66167a067ad409425821ff43425d7ef710498651b938",
+    "split.json": "9ccb21cd22623544e53b12ae5bc04300c1c39a88912102eafdcecdf68dbb0041",
+    "uncertainty.json": "c3616b1f905a87419266a3c66d4a62297cf51b5e189580573c57ecd60b83b40f",
+    "model/predictor.joblib": "25c17b5a3966c4a4ae0504f8545de3599fa514183ae1edc95f8f93f4127c334b",
+    "model/preprocessing.json": "a8c3ef73ad42e69eb2d7fb61702c70d10b24cbb79f0f8574aaeae85917001891"
+  },
+  "code_sha256": {
+    "src/fd001/data.py": "9f9c37213779ae2c957890e007b5d84db80403de211e0a1d1a58d5ac0cb840c6",
+    "src/fd001/splitting.py": "1157d2596d88a00b82bd410ddebfe9a606674bd5c8e6e02339228a6dca3711ff",
+    "src/fd001/preprocessing.py": "7718599d549f0ee7cc90197e8608eb81e65dee6c24a354af27bf4f1fdd43d460",
+    "src/fd001/features.py": "d7e56e3e90bc6c51fe2eba74018c926b5546bfa2a54b9116dc1866b0eecd05a2",
+    "src/fd001/models.py": "e5e013457fd5e3a22ea520f3b6b465d41716e876950fa14ba8d5a603db08c6b7",
+    "src/fd001/training.py": "c4dae5a04ce18310d02e1d1747933a2a2e6f957c9b3a57a1d924db408e2183d8",
+    "src/fd001/experiments.py": "0989ea67b1f1549f653e6d6581f46eb680e637198a6e8c049f3d95cf033916e1",
+    "src/fd001/evaluation.py": "04e426f226b9f8eb4f970cae7be587bc2cd23098b5261580e12d6617cce62352",
+    "src/fd001/warnings.py": "e6e7fa5444950f76559cbe29dba2777b5fc899d40c6268dc9fd38ceeb6637770",
+    "src/fd001/uncertainty.py": "1d4411c59fc329144a33fbe36fe80b445c5dde6f0f4a76dac56ead9a8d2e7b97",
+    "src/fd001/final_procedure.py": "eaa3b4065738263325646f0a6219b1f04973d9285439836bb876bbb3f56c4264"
+  },
+  "environment": {
+    "python": "3.13.15",
+    "platform": "Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.39",
+    "packages": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "torch": "2.14.1+cpu",
+      "matplotlib": "3.11.2",
+      "joblib": "1.6.0",
+      "threadpoolctl": "3.7.0"
+    },
+    "device": "cpu",
+    "threads": 4
+  },
+  "official_test_results_opened_in_this_implementation": false,
+  "historical_access_caveat": "Original Notebook 01 read official test input and labels for shapes; no model evaluation identified in the audit.",
+  "endpoint_policy": "last observed window per engine; first measurement left-padded for histories shorter than 30",
+  "prediction_policy": "uncapped targets; no prediction clipping; no test tuning",
+  "warning_policy": "Only complete development evaluation trajectories support observed warning replay.",
+  "deployment_model": "Exact 60-training-engine model retained; calibration engines never added to fitting."
+}

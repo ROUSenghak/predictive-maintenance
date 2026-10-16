@@ -1,0 +1,8 @@
+{
+  "engines": 20,
+  "missed": 0,
+  "premature": 0,
+  "timely": 20,
+  "late": 0,
+  "median_lead_among_warnings": 22.5
+}

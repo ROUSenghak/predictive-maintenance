@@ -1,0 +1,12 @@
+{
+  "unchanged": true,
+  "notebooks": {
+    "notebooks/01_data_setup_and_understanding.ipynb": "e0066240a563d5b18f9377f4c15ecd4da675829327426d88039d3db98eebf825",
+    "notebooks/02_baselines_and_first_neural_network.ipynb": "69ade8123022aad764fbfcac1e4e44bb60a0aaa75b9a10587570afa79f7736f2",
+    "notebooks/03_lstm_sequence_model.ipynb": "90417ce43b5c9015778242f3da2127e887d99b7f494b97b9f70e762e66ba901c",
+    "notebooks/04_age_and_sensor_comparison.ipynb": "2a39df5c810c6caf22d325199ea3b381614a196e4deb28d2d1468db721ea4ffd",
+    "notebooks/05_stronger_baselines_and_value_of_history.ipynb": "9302b02235f322cd63eab1f71fc2bdeb94a7c528cb2030534425b4d17c2ebf06",
+    "notebooks/06_robustness_and_engine_level_cv.ipynb": "34689e886b791f54f4cd0923cc10496cba2ee87d5af5553c4fbab3d9df5b7171"
+  },
+  "baseline_predictions_sha256": "3ae79031369510ccd452b4ef56a469e46ba772528dcb2e1b0c68cee02cefa002"
+}

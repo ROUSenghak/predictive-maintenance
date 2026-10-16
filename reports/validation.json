@@ -1,0 +1,65 @@
+{
+  "original_notebooks_unchanged": true,
+  "baseline_core_environment_unchanged": true,
+  "frozen_procedure_verified": true,
+  "pytest": "19 passed; updated app check separately passed after layout change",
+  "notebooks": [
+    {
+      "file": "notebooks/07_audit_and_reproducible_baseline.ipynb",
+      "executed_code_cells": 3,
+      "sha256": "4fefc482bdec03270308c71a97a9e6030e045996b62f3c2f4c0ca4da2cb46db3"
+    },
+    {
+      "file": "notebooks/08_temporal_information_ablation.ipynb",
+      "executed_code_cells": 3,
+      "sha256": "d59ed817d25b0dc5a4f9c1ad778130f732d8a4e1f5ee21cb7d17913dbe7e47a3"
+    },
+    {
+      "file": "notebooks/09_controlled_neural_comparison.ipynb",
+      "executed_code_cells": 3,
+      "sha256": "9f4a09fb66212e54768e22664cc3bab05c296e197f48ebb249aa80b045889c4d"
+    },
+    {
+      "file": "notebooks/10_reliability_and_warning_replay.ipynb",
+      "executed_code_cells": 4,
+      "sha256": "72a096e7104888ca7d7f724b17b3cf6e81f86084ac4e158c27de6fd75a0348ea"
+    },
+    {
+      "file": "notebooks/11_frozen_test_and_demonstration.ipynb",
+      "executed_code_cells": 4,
+      "sha256": "613404daa4380b894f0a784b3eba36a27021d20e1c0328811afb13a16fb26461"
+    }
+  ],
+  "environment": {
+    "python": "3.13.15",
+    "platform": "Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.39",
+    "packages": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "torch": "2.14.1+cpu",
+      "matplotlib": "3.11.2",
+      "joblib": "1.6.0",
+      "threadpoolctl": "3.7.0"
+    },
+    "device": "cpu",
+    "threads": 4
+  },
+  "completed": [
+    "audit and exact Notebook 06 reproduction",
+    "eight temporal representations and three shuffled controls",
+    "three neural architectures, five folds, three seeds",
+    "engine-level calibration and complete-trajectory warning replay",
+    "freeze before official endpoint evaluation",
+    "local Streamlit application and browser inspection",
+    "five executed narratives, report, README, portfolio notes, CI configuration"
+  ],
+  "not_executed": [
+    "hosted Colab session",
+    "remote CI service",
+    "fresh remote dependency installation",
+    "cloud deployment"
+  ],
+  "frozen_sha256": "fcceecf644b9fa4de50e31b495d347b2c872ce7926d1ca0fbb8a4332b83736b1"
+}

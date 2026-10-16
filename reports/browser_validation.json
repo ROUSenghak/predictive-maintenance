@@ -1,0 +1,24 @@
+{
+  "browser": "156.0.8078.4",
+  "playwright": "1.64.0",
+  "viewports_visually_inspected": [
+    [
+      1440,
+      1150
+    ],
+    [
+      800,
+      1100
+    ]
+  ],
+  "page_errors": [],
+  "actions": [
+    "render default engine",
+    "render narrow layout",
+    "move to failure cycle and check warning",
+    "toggle retrospective truth via visible label",
+    "move to first cycle and check insufficient history",
+    "open reliability explanation"
+  ],
+  "note": "Initial canvas selector and hidden checkbox-input click failed; SVG chart rendering and visible label interaction succeeded."
+}

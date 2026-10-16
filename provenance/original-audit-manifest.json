@@ -1,0 +1,30 @@
+{
+  "created_utc": "2026-10-16T10:50:41.848335+00:00",
+  "stage": "read-only source audit",
+  "repository": "/home/onyxia/work/predictive-maintenance",
+  "original_notebooks_sha256": {
+    "notebooks/01_data_setup_and_understanding.ipynb": "e0066240a563d5b18f9377f4c15ecd4da675829327426d88039d3db98eebf825",
+    "notebooks/02_baselines_and_first_neural_network.ipynb": "69ade8123022aad764fbfcac1e4e44bb60a0aaa75b9a10587570afa79f7736f2",
+    "notebooks/03_lstm_sequence_model.ipynb": "90417ce43b5c9015778242f3da2127e887d99b7f494b97b9f70e762e66ba901c",
+    "notebooks/04_age_and_sensor_comparison.ipynb": "2a39df5c810c6caf22d325199ea3b381614a196e4deb28d2d1468db721ea4ffd",
+    "notebooks/05_stronger_baselines_and_value_of_history.ipynb": "9302b02235f322cd63eab1f71fc2bdeb94a7c528cb2030534425b4d17c2ebf06",
+    "notebooks/06_robustness_and_engine_level_cv.ipynb": "34689e886b791f54f4cd0923cc10496cba2ee87d5af5553c4fbab3d9df5b7171"
+  },
+  "train_data_sha256": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8",
+  "python": "3.13.15",
+  "dependencies": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.14.1+cpu",
+    "matplotlib": "3.11.2",
+    "joblib": "1.6.0",
+    "nbformat": "5.11.1",
+    "nbclient": "0.11.0",
+    "threadpoolctl": "3.7.0"
+  },
+  "official_test_files_read_in_this_audit": false,
+  "separate_investigation_package": "not found; location requested; cannot verify",
+  "repository_files_modified": false
+}

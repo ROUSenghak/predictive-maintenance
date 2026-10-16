@@ -1,0 +1,23 @@
+{
+  "half_widths": {
+    "trajectory": 157.6293575426873,
+    "endpoint": 37.647391548452475
+  },
+  "nominal_coverage": 0.9,
+  "display_interval": false,
+  "reason": "Development engines reused for selection; only 20 evaluation engines; no validated operational coverage guarantee.",
+  "protocol": {
+    "split_seed": 5042,
+    "train_engines": 60,
+    "calibration_engines": 20,
+    "evaluation_engines": 20,
+    "alpha": 0.1,
+    "endpoint_seed": 6042,
+    "primary_target": "simultaneous coverage of all cycles >=30 for one new complete engine trajectory",
+    "secondary_target": "one uniformly sampled eligible endpoint per engine, retrospective sampling rule",
+    "primary_score": "maximum absolute residual per engine",
+    "secondary_score": "absolute residual at the sampled endpoint",
+    "inference_band": "unclipped prediction +/- trajectory quantile; empirical research band only",
+    "coverage_claim": "empirical only: all 100 development engines historically reused for procedure selection"
+  }
+}

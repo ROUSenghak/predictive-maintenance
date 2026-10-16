@@ -1,0 +1,2 @@
+model,seed,fold,windows,engines,mae,rmse,equal_engine_mae,near_failure_mae,signed_error,negative_predictions
+mean_slope,-1,0,3395,20,23.523812771129982,36.56141792395931,22.850664451022475,4.498272185501064,4.83512820690821,0

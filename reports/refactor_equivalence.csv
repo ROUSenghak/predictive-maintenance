@@ -1,0 +1,6 @@
+model,seed,windows,max_absolute_prediction_difference
+latest,-1,17731,0.0
+summary,-1,17731,0.0
+lstm,42,17731,0.0
+lstm,43,17731,0.0
+lstm,44,17731,0.0
