@@ -72,7 +72,7 @@ Validation: **34 tests passed**, Notebook 14 executed with three inspected figur
 
 ## Run locally
 
-The verified Linux CPU runtime uses Python **3.13.15**, NumPy 2.5.3, pandas 3.0.6, scikit-learn 1.9.1, and PyTorch 2.14.1+cpu. `environment/baseline-runtime-freeze.txt` preserves the environment before adding tooling; `environment/requirements-lock.txt` pins the 92-package dependency closure used for research, tests, and the app. The original unpinned requirements are in `provenance/`.
+The verified Linux CPU runtime uses Python **3.13.15**, NumPy 2.5.3, pandas 3.0.6, scikit-learn 1.9.1, and PyTorch 2.14.1+cpu. `environment/baseline-runtime-freeze.txt` preserves the environment before adding tooling; `environment/requirements-lock.txt` pins the research and Streamlit dependencies. `requirements-dev.txt` additionally specifies FastAPI and the HTTP test client. The original unpinned requirements are in `provenance/`.
 
 From a checkout with Python 3.13.15:
 
@@ -81,10 +81,48 @@ python3.13 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.txt
 .venv/bin/python -m pip install --no-deps -e .
 .venv/bin/python -m pytest -q
+```
+
+The replay uses two services. From the repository root, start FastAPI in one terminal:
+
+```sh
+.venv/bin/python -m uvicorn api.main:app --host 127.0.0.1 --port 8000
+```
+
+Start Streamlit in a second terminal, also from the repository root:
+
+```sh
 .venv/bin/python -m streamlit run app/streamlit_app.py
 ```
 
-Open the local URL printed by Streamlit. The included frozen model is sufficient; retraining is not required to run the app. Only load the repository's trusted serialized model artifacts. CPU inference is intentional; CUDA is not needed. Paths are resolved from the repository or `PREDICTIVE_MAINTENANCE_ROOT`, with no personal Drive paths.
+Open the local URL printed by Streamlit (or its VS Code forwarded URL). Streamlit sends HTTP requests from its Python server, so `http://127.0.0.1:8000` works when both services run in this workspace, even when your browser is on another computer. To use another API address, set the variable in the terminal starting Streamlit:
+
+```sh
+PREDICTIVE_MAINTENANCE_API_URL=http://127.0.0.1:9000/ .venv/bin/python -m streamlit run app/streamlit_app.py
+```
+
+The API must already be running at that address. Requests use a 3-second connection timeout and a 30-second read timeout. Connection failures, rejected input, and incompatible responses display an error and a **Retry** button; the UI clears prediction results and does not fall back to local inference. Metadata and replay results are fetched on each rerun; only the local data are cached.
+
+FastAPI loads and verifies the included frozen model once at startup; retraining is not required. Streamlit retains local FD001 data for selecting observed histories and displaying retrospective truth, but model loading, normalization, predictions, and warning calculations happen in FastAPI. Only load the repository's trusted serialized model artifacts. CPU inference is intentional; CUDA is not needed. Paths are resolved from the repository or `PREDICTIVE_MAINTENANCE_ROOT`, with no personal Drive paths.
+
+### API and replay checks
+
+Open `http://127.0.0.1:8000/docs` for the interactive schema. `/` redirects there, `/health` reports availability, and `/model-info` identifies the model and its replay configuration.
+
+- `POST /predict` retains its existing contract: one engine's complete observed prefix, 30–10,000 rows, returning the endpoint prediction. `scripts/call_api.py` demonstrates it.
+- `POST /replay` accepts `{"history": [...], "sensor": "sensor_11"}`. Each row must contain exactly `engine_id`, `cycle`, `setting_1`–`setting_3`, and `sensor_1`–`sensor_21`. Supply 1–10,000 finite observations, with cycles starting at 1 and consecutive, for one engine. Choose the sensor from `/model-info` → `replay.sensor_names`.
+- Replay returns `engine_id`, `observed_through_cycle`, `predicted_rul_cycles`, `padded_cycles`, and `model_sha256`, plus `warning_active`, `sensor`, `prediction_history` (`cycle`, `prediction`, `warning`), and `sensor_history` (`cycle`, `value`, in training-standardized units).
+- Before cycle 30, the endpoint uses first-observation padding, the prediction-history list is empty, and warnings remain inactive. Later replay returns every prediction from cycle 30 through the supplied endpoint. No future measurements or retrospective labels are sent to the API.
+
+Run the endpoint example against your running server, or run the automated checks without starting either service:
+
+```sh
+.venv/bin/python scripts/call_api.py
+.venv/bin/python -m pytest -q tests/test_api.py tests/test_api_client.py tests/test_app.py
+.venv/bin/python -m pytest -q
+```
+
+API tests use the real frozen model in process. Client and Streamlit tests use controlled HTTP responses, including outages and retry recovery. The frozen model and research artifacts are unchanged by this integration.
 
 ## Reproduce experiments
 

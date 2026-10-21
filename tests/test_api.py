@@ -1,6 +1,8 @@
 """Exercise HTTP validation and inference using the real frozen model."""
 from pathlib import Path
+import json
 
+import numpy as np
 import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
@@ -41,13 +43,22 @@ def test_health_and_model_identity(client):
 
     response = client.get("/model-info")
     assert response.status_code == 200
-    assert response.json() == {
+    info = response.json()
+    replay_info = info.pop("replay")
+    assert info == {
         "dataset": "FD001",
         "representation": "mean_slope",
         "window_cycles": 30,
         "measurement_count": 17,
         "model_sha256": sha256(ROOT / "artifacts/frozen/model/predictor.joblib"),
     }
+    split = json.loads((ROOT / "artifacts/frozen/split.json").read_text())
+    config = json.loads((ROOT / "artifacts/frozen/config.json").read_text())
+    assert replay_info['evaluation_engine_ids'] == split['evaluation']
+    assert replay_info['training_engine_count'] == len(split['train'])
+    assert replay_info['calibration_engine_count'] == len(split['calibration'])
+    assert replay_info['warning'] == config['warning']
+    assert replay_info['sensor_names'] == [name for name in app.state.model.preprocessor.features if name.startswith('sensor_')]
 
 
 def test_root_opens_documentation(client):
@@ -84,15 +95,21 @@ def test_prediction_matches_archived_evaluation(client, payload, cycle):
     assert repeated.json() == result
 
 
-@pytest.mark.parametrize("case", [
+INVALID_CASES = [
     "missing_history", "empty_history", "short_history", "too_long_history",
     "missing_sensor", "missing_sensor_in_one_row", "extra_measurement",
     "extra_request_field", "nonnumeric_sensor", "null_sensor",
     "nan_sensor", "infinite_sensor", "negative_infinite_sensor",
     "duplicate_cycle", "cycle_gap", "reversed_cycles", "history_starts_late",
     "fractional_cycle", "invalid_engine_id", "multiple_engines",
+]
+
+
+@pytest.mark.parametrize(("endpoint", "case"), [
+    (endpoint, case) for endpoint in ["predict", "replay"] for case in INVALID_CASES
+    if not (endpoint == "replay" and case == "short_history")
 ])
-def test_invalid_history_returns_422(client, payload, case):
+def test_invalid_history_returns_422(client, payload, endpoint, case):
     rows = payload["history"]
     if case == "missing_history":
         payload = {}
@@ -136,7 +153,9 @@ def test_invalid_history_returns_422(client, payload, case):
         # Both histories are structurally valid; prediction must reject a batch.
         payload["history"] = rows[:30] + [dict(row, engine_id=5) for row in rows[:30]]
 
-    response = client.post("/predict", json=payload)
+    if endpoint == "replay":
+        payload["sensor"] = "sensor_11"
+    response = client.post(f"/{endpoint}", json=payload)
     assert response.status_code == 422, response.text
     assert response.json()["detail"]
     assert "predicted_rul_cycles" not in response.json()
@@ -148,3 +167,66 @@ def test_malformed_json_returns_422(client):
     )
     assert response.status_code == 422
     assert response.json()["detail"]
+
+
+@pytest.mark.parametrize("cycle", [1, 29, 30, 70, None])
+def test_replay_matches_frozen_results(client, cycle):
+    raw = load_training(ROOT)
+    engine = raw.loc[raw.engine_id == 4, COLUMNS]
+    endpoint = cycle or len(engine)
+    history = engine.iloc[:endpoint]
+    response = client.post('/replay', json={
+        'history': history.to_dict(orient='records'), 'sensor': 'sensor_11',
+    })
+    assert response.status_code == 200, response.text
+    result = response.json()
+    assert result['engine_id'] == 4
+    assert result['observed_through_cycle'] == endpoint
+    assert result['model_sha256'] == client.get('/model-info').json()['model_sha256']
+    assert result['sensor'] == 'sensor_11'
+    assert result['padded_cycles'] == max(0, 30 - endpoint)
+    assert [p['cycle'] for p in result['sensor_history']] == list(range(1, endpoint + 1))
+    prep = app.state.model.preprocessor
+    expected_sensor = prep.transform(history)[:, prep.features.index('sensor_11')]
+    np.testing.assert_allclose([p['value'] for p in result['sensor_history']], expected_sensor, rtol=0, atol=0)
+    if endpoint < 30:
+        assert result['prediction_history'] == []
+        assert result['warning_active'] is False
+        expected, _ = app.state.model.predict_history(history)
+        assert result['predicted_rul_cycles'] == pytest.approx(expected, abs=1e-10, rel=0)
+    else:
+        archived = pd.read_csv(ROOT / 'artifacts/reliability/replay_predictions.csv')
+        expected = archived.loc[(archived.engine_id == 4) & (archived.end_cycle <= endpoint)]
+        assert [p['cycle'] for p in result['prediction_history']] == list(range(30, endpoint + 1))
+        np.testing.assert_allclose([p['prediction'] for p in result['prediction_history']], expected.prediction, rtol=0, atol=1e-10)
+        assert [p['warning'] for p in result['prediction_history']] == expected.warning.tolist()
+        assert result['warning_active'] == bool(expected.warning.iloc[-1])
+        prediction = client.post('/predict', json={'history': history.to_dict(orient='records')}).json()
+        assert result['predicted_rul_cycles'] == pytest.approx(prediction['predicted_rul_cycles'], abs=1e-10, rel=0)
+        if cycle is None:
+            assert result['warning_active'] is True
+            states = [p['warning'] for p in result['prediction_history']]
+            assert all(states[states.index(True):])
+
+
+@pytest.mark.parametrize('sensor', ['sensor_1', 'sensor_999', 'setting_1', None])
+def test_replay_rejects_unsupported_sensor(client, payload, sensor):
+    response = client.post('/replay', json={**payload, 'sensor': sensor})
+    assert response.status_code == 422
+
+
+def test_replay_requires_sensor(client, payload):
+    assert client.post('/replay', json=payload).status_code == 422
+
+
+def test_replay_is_causal_and_sensor_selection_does_not_change_predictions(client, engine_history):
+    history = engine_history.to_dict(orient='records')
+    early = client.post('/replay', json={'history': history[:30], 'sensor': 'sensor_11'}).json()
+    # Change observations after cycle 30; the prediction for cycle 30 must be unchanged.
+    for row in history[30:]:
+        row['sensor_11'] += 100
+    later = client.post('/replay', json={'history': history, 'sensor': 'sensor_11'}).json()
+    assert later['prediction_history'][0] == early['prediction_history'][0]
+    alternate = client.post('/replay', json={'history': history, 'sensor': 'sensor_2'}).json()
+    assert alternate['prediction_history'] == later['prediction_history']
+    assert alternate['sensor_history'] != later['sensor_history']
