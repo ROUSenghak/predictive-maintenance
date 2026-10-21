@@ -1,0 +1,11 @@
+{
+  "dataset": "FD003",
+  "rows": 24720,
+  "engines": 100,
+  "minimum_lifetime": 145,
+  "maximum_lifetime": 525,
+  "missing_measurements": 0,
+  "duplicate_keys": 0,
+  "run_engines": 100,
+  "eligible_endpoints": 17820
+}

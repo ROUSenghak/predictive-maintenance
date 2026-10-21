@@ -1,0 +1,7 @@
+{
+  "independent_scalar_checks": 1100,
+  "unique_endpoints_per_model": 17820,
+  "full_reload_predictions_checked": true,
+  "causal_history_api_checked": true,
+  "official_file_guard_active": true
+}

@@ -1,0 +1,94 @@
+{
+  "checked_utc": "2026-10-21T21:24:19.106526+00:00",
+  "preexisting_files_checked": 655,
+  "preexisting_files_changed": [],
+  "frozen_fd001_code_model_and_runtime_verified": true,
+  "environment": {
+    "python": "3.13.15",
+    "platform": "Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.39",
+    "packages": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "torch": "2.14.1+cpu",
+      "matplotlib": "3.11.2",
+      "joblib": "1.6.0",
+      "threadpoolctl": "3.7.0"
+    },
+    "device": "cpu",
+    "threads": 4
+  },
+  "environment_repair": "Restored pinned numpy==2.5.3 into project .venv before fitting; inherited system NumPy 2.5.4 left unchanged.",
+  "tests": {
+    "command": ".venv/bin/python -m pytest -q",
+    "passed": 34,
+    "failed": 0
+  },
+  "diagnostic_completed_before_full_run": true,
+  "diagnostic_config_matches_full_protocol": true,
+  "diagnostic_manifest_sha256": "a21892b783af69caa1787056f2bfef426d81af63feb5c8739f8063390d4ca0b3",
+  "run_manifest_sha256": "882619f8db320be0a4f9ba01bb21ddbeb28eea8ff27af67395d3aaf133e7fa9c",
+  "protocol_sha256": "6e18cdeb9a56eb8124a3725a15ccab35b21afdfad8a5ea91d5689130dec5d904",
+  "notebook": "notebooks/14_fd003_history_replication.ipynb",
+  "executed_code_cells": 8,
+  "embedded_figures": 3,
+  "independent_checks": {
+    "independent_scalar_checks": 1100,
+    "unique_endpoints_per_model": 17820,
+    "full_reload_predictions_checked": true,
+    "causal_history_api_checked": true,
+    "official_file_guard_active": true
+  },
+  "notebook_checks": [
+    "raw endpoint and label reconstruction",
+    "fold isolation",
+    "training-only preprocessing reconstruction",
+    "all saved model predictions reproduced",
+    "scalar pooled/fold/engine/stage error calculations",
+    "independent paired-engine bootstrap reconstruction",
+    "fixed decision rule replay",
+    "no clipped scatter points or bars"
+  ],
+  "visual_review": {
+    "figures": [
+      "matched_folds",
+      "paired_engines",
+      "stage_errors"
+    ],
+    "pngs_inspected": true,
+    "html_summary_results_and_rendered_figure_inspected": true,
+    "summary_viewports_inspected": [
+      1440,
+      720
+    ],
+    "browser": {
+      "html_opened": true,
+      "embedded_figures": 3,
+      "all_images_loaded": true,
+      "page_errors": [],
+      "viewports": [
+        1440,
+        720
+      ]
+    },
+    "repair": "Explicit shared axis limits prevent FD003 points/bars clipping; notebook rerun and final figures inspected."
+  },
+  "official_fd003_test_inputs_or_labels_read": false,
+  "prior_frozen_model_changed": false,
+  "deliverable_sha256": {
+    "README.md": "68e6f5f1df211fed60698fa4b1d53f29777a6481716856baf456eaf254483c4a",
+    "reports/technical_report.md": "9ff4ab195632b0af35db3bf2599c98f21f5123f76aa8e6dc4ad795ad81ea1f4e",
+    "reports/portfolio_notes.md": "2b14fbae2ab05c73f4874e87f491b7fbe2e117be4337851fb1c7137368873efd",
+    "configs/fd003_replication.json": "7ddc5384e43ada4fa89ee941536733f4394d8bd10b6d86a3e27f9727570c2c8d",
+    "src/fd001/replication.py": "e7e641f57652ad64de6fdcfa031e511a3e0c7f9bb2ef299e30b3aeeaa748cb7d",
+    "tests/test_replication.py": "e7558ab840f5949eabdb1ca976a75d679f9951ee6404785cdbf7d187edf5f546",
+    "notebooks/14_fd003_history_replication.ipynb": "69ac0ccff560d16ad0285a4b8d7c667cd729205ac06c13054c0720c4a19ce2ea",
+    "scripts/run_fd003_replication.py": "8be6b736e12dd90469b4980c03c3eae3431c9951c0b04ca4da400e3c6b5a5731",
+    "scripts/execute_fd003_replication_notebook.py": "c1afed59463e3707003d78f798aa6e15264a82f580ff2fb5fc1d94a03516dc66",
+    "scripts/build_fd003_replication_notebook.py": "edb71a756916336e3ee7913afe8ddbd10dc195716cda4c0b48cf928fc62eac40",
+    "reports/figures/fd003_replication/paired_engines.png": "f8877b644bb498f0f6ceda3f3ada183251b5a13d25d6541e3c8ebc5b1dc9120d",
+    "reports/figures/fd003_replication/matched_folds.png": "fde4cb26e10e87c0708a5e3d6db3b2e876e97bf45671299a4966acd3be499691",
+    "reports/figures/fd003_replication/stage_errors.png": "894d97e4182ab58008d62747db09f5328a95be9408b4e25f3f5bfc0d1f8bdebb"
+  }
+}

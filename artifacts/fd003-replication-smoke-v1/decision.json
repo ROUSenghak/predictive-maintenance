@@ -1,0 +1,15 @@
+{
+  "conclusion": "diagnostic only; no replication conclusion",
+  "diagnostic": true,
+  "primary_delta": -0.6784875641246799,
+  "ci_lower": -1.4331577669038191,
+  "ci_upper": 0.17228427199454888,
+  "near_failure_delta": -0.20716118376117265,
+  "guardrail_passed": true,
+  "engines_improved": 6,
+  "engines": 10,
+  "folds_improved": 2,
+  "folds": 2,
+  "support": false,
+  "uncertainty": "Conditional within-fold engine bootstrap; no refitting or fold-selection uncertainty."
+}

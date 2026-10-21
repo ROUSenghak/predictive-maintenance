@@ -1,0 +1,5 @@
+fold,model,fit_and_features_seconds,training_windows,evaluation_windows
+1,history_30,0.37248360365629196,1267,1118
+1,history_50,0.36017617397010326,1267,1118
+2,history_30,0.4463753802701831,1118,1267
+2,history_50,0.34432045090943575,1118,1267

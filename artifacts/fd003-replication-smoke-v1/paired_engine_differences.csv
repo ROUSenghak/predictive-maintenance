@@ -1,0 +1,11 @@
+engine_id,fold,candidate,reference,mae_delta
+1,1,history_50,history_30,1.035020792095871
+2,1,history_50,history_30,-2.342583393470804
+3,2,history_50,history_30,-2.799308829190217
+4,2,history_50,history_30,1.5976059033014849
+5,2,history_50,history_30,-2.11195053201223
+6,1,history_50,history_30,0.013452493436375335
+7,2,history_50,history_30,-1.1989642841177073
+8,1,history_50,history_30,-0.32283345784917117
+9,1,history_50,history_30,-1.3999686668678208
+10,2,history_50,history_30,0.7446543334274338

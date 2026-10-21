@@ -1,0 +1,31 @@
+{
+  "study": "FD003 fixed 30-versus-50-cycle replication",
+  "dataset": "FD003",
+  "training_file": "data/raw/cmapss_data/train_FD003.txt",
+  "expected_engines": 100,
+  "history_lengths": [30, 50],
+  "endpoint_min": 70,
+  "outer_folds": 5,
+  "outer_seed": 42,
+  "threads": 4,
+  "target": "uncapped_RUL",
+  "clip_predictions": false,
+  "include_age": false,
+  "hgb": {
+    "loss": "squared_error",
+    "max_iter": 200,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1.0,
+    "random_state": 42,
+    "early_stopping": false
+  },
+  "primary": "equal_engine_mae",
+  "comparison": "history_50 minus history_30",
+  "near_failure_mae_allowance_cycles": 0.5,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 15042,
+  "decision_rule": "Support requires negative primary delta, conditional 95% interval upper bound below zero, and near-failure MAE delta <= 0.5 cycles.",
+  "limitations": "Replication with retraining on related simulated data, not direct transfer or operational validation. Conditional bootstrap omits retraining and fold-selection uncertainty. No FD003 modeling use found in inspected repository; historical non-use elsewhere is unknown. Official test inputs and labels are reserved."
+}

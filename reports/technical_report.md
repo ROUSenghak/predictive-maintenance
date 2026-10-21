@@ -1,6 +1,6 @@
-# Compact temporal information and prediction reliability on FD001
+# Compact temporal information and prediction reliability
 
-The completed experiments support a narrow conclusion: chronological trends carry useful information for this fixed boosted-tree setup, and a compact means-and-slopes representation is competitive with more complex models. Reliability is substantially weaker than average accuracy suggests. The selected procedure has moderate official endpoint MAE but severe overestimation failures under NASA's asymmetric score. Its demonstration is a research replay, not a maintenance decision system.
+The completed experiments support a narrow conclusion: chronological trends carry useful information for this fixed boosted-tree setup, and a compact means-and-slopes representation is competitive with more complex models. Subsequent FD001 development favors longer history on matched endpoints; a fixed FD003 replication with retraining also supports a 50-cycle benefit, with heterogeneous engine and fold effects. Reliability is substantially weaker than average accuracy suggests. The frozen FD001 procedure has moderate official endpoint MAE but severe overestimation failures under NASA's asymmetric score. Its demonstration is a research replay, not a maintenance decision system.
 
 ## 1. Audit, provenance, and repeatability
 
@@ -156,6 +156,71 @@ The Streamlit application replays only the 20 complete evaluation engines. At cy
 
 Local verification completed **19 passing checks**, all five new notebooks executed and rendered, and Chromium desktop/narrow-screen inspection with replay interactions. The app check passed again after the narrow-layout repair. Figures were inspected for labels, units, and clipping. See [validation.json](validation.json), [browser_validation.json](browser_validation.json), and the saved execution logs.
 
-Remaining limitations are substantive: only FD001 and reused development engines; three neural seeds; one architecture configuration each; no retraining bootstrap; only 20 calibration and 20 evaluation engines; no new-fleet or real-machine validation; no genuine maintenance cost model; no validated short-history accuracy; no hosted Colab or cloud deployment run. Pinned local execution is verified, while clean remote package installation is not. The proposal's broader industrial aspirations are not claimed as completed outcomes.
+Limitations of the frozen FD001 procedure are substantive: reused development engines; three neural seeds; one architecture configuration each; no retraining bootstrap; only 20 calibration and 20 evaluation engines; no real-machine validation; no genuine maintenance cost model; no validated short-history accuracy; no hosted Colab or cloud deployment run. Section 9 adds a fixed FD003 history replication, not new validation of the frozen model or its warning rule. Pinned local execution is verified, while clean remote package installation is not. The proposal's broader industrial aspirations are not claimed as completed outcomes.
 
 The historical audit checkpoint still says implementation was pending because the investigation package had not yet arrived. It is preserved as provenance; this report and the completed-run manifests are the current status.
+
+## 8. Subsequent FD001 development: diagnosis and longer history
+
+The experiments in this section were completed after the frozen official endpoint evaluation. They use training-fleet development predictions and retain the frozen model, app, and official-test result. They must not be described as improvements measured on an untouched official test.
+
+Notebook 12 diagnoses the selected means-and-slopes HGB without fitting a new model. MAE rises from **4.00** at RUL 0–30, to **16.52** at 31–100, to **33.49** above 100. Corresponding signed biases are **+1.76**, **+10.31**, and **−12.84** cycles. These pooled tendencies repeat in sign across folds but are not universal engine-level behavior: above 100, 53/99 contributing engines have positive mean bias. Longer-lived engines contribute more windows and extreme underestimates. Actual-RUL stages are retrospective diagnostics, never predictor inputs.
+
+Notebook 13 tests age, a bounded HGB search, and history length. It retains the five archived outer engine folds. Three inner engine folds select configurations by equal-engine MAE, with a near-failure MAE allowance of 0.5 cycles relative to the appropriate baseline. Preprocessing is rebuilt inside each training partition. The search uses eight profiles and four iteration counts; it does not establish globally optimal hyperparameters.
+
+| Original population: 17,731 endpoints, cycle ≥30 | Equal-engine MAE | Pooled RMSE | Near-failure MAE |
+|---|---:|---:|---:|
+| Baseline means-and-slopes HGB | 20.408 | 33.006 | 3.998 |
+| Add observed age | 21.039 | 33.612 | 3.925 |
+| Nested tuning | 20.495 | 33.191 | 3.849 |
+| Nested age + tuning selection | 20.813 | 33.479 | 3.757 |
+
+None of these modifications improves the primary point estimate. Their conditional paired intervals span zero; this does not establish equivalence or rule out all useful age representations and tuning strategies.
+
+| Matched population: 13,731 endpoints, cycle ≥70 | Equal-engine MAE | Pooled RMSE | Near-failure MAE |
+|---|---:|---:|---:|
+| 30-cycle history | 15.074 | 25.850 | 3.765 |
+| 50-cycle history | 12.787 | 21.861 | 3.560 |
+| 70-cycle history | 13.056 | 21.346 | 3.719 |
+| Inner-selected history length | 12.932 | 21.239 | 3.679 |
+
+Both training and evaluation endpoints are matched across history lengths. Compared with the matched 30-cycle reference, 50 cycles lowers equal-engine MAE by **2.287 cycles (15.2%)**, conditional 95% interval **[−2.908, −1.670]**, improving **76/100 engines and all five folds**. It reduces MAE in all three life-stage groups. Seventy cycles improves pooled RMSE more, but has worse equal-engine MAE than 50; the primary metric therefore identifies 50 cycles as the strongest observed fixed-length candidate. Inner selection chooses 50 in one fold and 70 in four, giving a separate estimate of the length-selection procedure.
+
+The 4,000 excluded earlier endpoints change the population. Comparing 12.79 directly with the original 20.41 would exaggerate the history effect. The relevant reference is 15.07. Conditional intervals resample engines within fitted folds and omit refitting, fold-choice, and selection uncertainty; FD001 development reuse remains.
+
+Fitting diagnostics also show limits: from 200 to 400 iterations, mean training RMSE falls while inner-validation RMSE rises for all eight no-age profiles. Seven of ten tuned selections nevertheless choose 400 iterations because selection uses equal-engine MAE and a near-failure guardrail rather than RMSE. Neither observation establishes an optimal stopping budget.
+
+**Decision:** retain the frozen 30-cycle demonstration and official benchmark, and carry the fixed 50-cycle representation forward for a separately specified replication. Sources: [Notebook 12](../notebooks/12_error_analysis.ipynb), [Notebook 13](../notebooks/13_hgb_improvement_experiments.ipynb), [summary](../artifacts/hgb-improvements-v1/summary.csv), and [paired intervals](../artifacts/hgb-improvements-v1/paired_intervals.csv).
+
+## 9. Fixed FD003 replication with retraining
+
+The question is whether the 50-cycle benefit repeats when both procedures are trained afresh on FD003. FD003 retains one operating condition and adds fan degradation alongside HPC degradation. It is related simulated data, not direct transfer or real-fleet validation. [NASA dataset description](https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data).
+
+The [timestamped protocol](../artifacts/fd003-replication-v1/protocol.json) fixes 30- and 50-cycle means/slopes, the inherited HGB settings, five shuffled engine folds (seed 42), training-only preprocessing, uncapped targets, and unclipped predictions. Both fitting and evaluation use endpoints at cycle ≥70. Age, labels, lifetime, and engine identity are excluded from predictors. No hyperparameter or seed selection occurs. The ten fits use the pinned CPU runtime and four threads. A runtime file-open guard rejects official C-MAPSS test input/label access; it is a defense against accidental reads, not an adversarial sandbox.
+
+FD003 has **24,720 training rows, 100 engines, lifetimes 145–525 cycles, no missing measurements, and no duplicate engine/cycle keys**. The matched comparison contains **17,820 endpoints**, including 3,100 near-failure windows. All engines are retained; no history padding is used. Feature filtering is determined separately from each fold's training measurements: all five folds retain **18 measurements, producing 36 means/slopes features**, rather than assuming FD001's feature count.
+
+| FD003 matched endpoints only | Equal-engine MAE | Pooled MAE | Pooled RMSE | Mean fold RMSE | Near-failure MAE |
+|---|---:|---:|---:|---:|---:|
+| 30-cycle means/slopes HGB | 22.791 | 27.369 | 45.102 | 44.325 | 4.459 |
+| 50-cycle means/slopes HGB | 21.534 | 25.970 | 42.613 | 42.166 | 3.760 |
+
+**Predeclared decision: replication supports the benefit.** The primary difference (50 minus 30) is **−1.257 cycles**, conditional 95% paired-engine interval **[−2.070, −0.465]**. The near-failure difference is **−0.699 cycles**, passing the allowance of at most +0.5 cycles. This is an engineering guardrail, not a validated safety criterion. Improvement occurs in **58/100 engines and 3/5 folds**, compared with 76/100 and 5/5 in the prior FD001 development comparison. The effect is heterogeneous; a favorable aggregate is not universal improvement.
+
+The 10,000-draw bootstrap (seed 15042) resamples paired engines within each fitted fold. It omits retraining and fold-selection uncertainty. Source/configuration hashes and the protocol timestamp precede fitting. No prior FD003 modeling use was identified in the inspected repository, but historical non-use elsewhere cannot be established. The claim is a fixed replication on another simulated subset, not a pristine real-world confirmation.
+
+| FD003 actual RUL group | Windows | 30-cycle MAE | 50-cycle MAE | 30-cycle bias | 50-cycle bias |
+|---|---:|---:|---:|---:|---:|
+| 0–30 | 3,100 | 4.459 | 3.760 | +1.504 | +1.193 |
+| 31–100 | 6,863 | 13.993 | 13.428 | +7.466 | +6.427 |
+| >100 | 7,857 | 48.092 | 45.688 | −15.046 | −14.047 |
+
+All three groups have lower observed MAE with 50 cycles. Long-horizon error remains the main limitation: the >100 group is **44.09% of windows but 92.76% of squared error** for the 50-cycle model. Its MAE of 45.69 cycles remains substantial. These true-RUL groups are retrospective and cannot select a correction at inference.
+
+![Matched fold comparisons, shown separately for FD001 and FD003](figures/fd003_replication/matched_folds.png)
+
+The prior FD001 matched reference is 15.07 → 12.79 engine MAE; the FD003 comparison is 22.79 → 21.53. They are separate populations and score levels. The experiment does not assess cycles before 70, direct transfer, calibrated uncertainty, warning performance, or official endpoints. The original 30-cycle FD001 model and Streamlit app remain unchanged, and FD003 official test files remain reserved.
+
+**Validation and decision:** the separate diagnostic completed before the full study. All saved model predictions were reproduced after reload; raw endpoint/label populations, training-only preprocessing, and 1,100 scalar metric comparisons were checked. Notebook 14 independently reconstructs the paired bootstrap and executes the saved-result narrative with three figures. The follow-up decision is to retain the fixed replication result, including its heterogeneity, and require a separate endpoint/reliability protocol before any application replacement. See [Notebook 14](../notebooks/14_fd003_history_replication.ipynb), [run manifest](../artifacts/fd003-replication-v1/manifest.json), and [decision](../artifacts/fd003-replication-v1/decision.json).
+
+The complete local suite passes **34 tests**. All **655 preexisting notebooks, artifacts, provenance files, package sources, and app files** in the preservation snapshot retain their hashes, and the frozen inference/runtime verification passes. The project environment initially inherited NumPy 2.5.4; before any diagnostic or full fitting, NumPy 2.5.3 was installed locally in `.venv` to restore the pinned core runtime. This did not modify the system NumPy installation. The [validation record](fd003_replication_validation.json) preserves execution, figure review, and artifact evidence.

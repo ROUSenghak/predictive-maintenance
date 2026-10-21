@@ -1,0 +1,15 @@
+{
+  "conclusion": "replication supports the benefit",
+  "diagnostic": false,
+  "primary_delta": -1.2573470629235857,
+  "ci_lower": -2.0695309265013413,
+  "ci_upper": -0.4649623841905211,
+  "near_failure_delta": -0.6990436018498292,
+  "guardrail_passed": true,
+  "engines_improved": 58,
+  "engines": 100,
+  "folds_improved": 3,
+  "folds": 5,
+  "support": true,
+  "uncertainty": "Conditional within-fold engine bootstrap; no refitting or fold-selection uncertainty."
+}

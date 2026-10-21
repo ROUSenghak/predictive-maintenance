@@ -2,9 +2,9 @@
 
 **Research question:** How much useful degradation information can compact temporal features capture, and when are engine remaining-life predictions reliable enough to support a maintenance warning?
 
-This repository studies NASA C-MAPSS FD001 with **30-cycle windows and uncapped RUL targets**. It preserves the six original notebooks, reproduces Notebook 06, separates reusable code from research narratives, and evaluates accuracy, uncertainty, and an illustrative warning rule. It is a simulated-data research project, not a maintenance safety system.
+This repository studies NASA C-MAPSS FD001 with **uncapped RUL targets**. The frozen benchmark and demonstration use 30-cycle windows; subsequent development studies compare 30-, 50-, and 70-cycle histories on matched endpoints. It preserves the six original notebooks, reproduces Notebook 06, separates reusable code from research narratives, and evaluates accuracy, uncertainty, and an illustrative warning rule. It is a simulated-data research project, not a maintenance safety system.
 
-## Verified findings
+## FD001 verified findings
 
 Five-fold engine-level development evaluation, 100 engines and 17,731 eligible endpoints; all errors below are cycles. Neural values average three initialization-seed scores.
 
@@ -28,6 +28,47 @@ Five-fold engine-level development evaluation, 100 engines and 17,731 eligible e
 Read the [technical report](reports/technical_report.md), [interview explanation and résumé bullets](reports/portfolio_notes.md), and [complete metric table](reports/development_comparison.csv). The [freeze record](artifacts/frozen/freeze.json) precedes the [official access record](artifacts/official_test/access_record.json).
 
 ![Temporal ablation](reports/figures/temporal_ablation.png)
+
+## Subsequent FD001 development: Notebooks 12–13
+
+These studies follow the frozen official test and do not replace its model or results. Notebooks 02–05 were exploratory single-split comparisons; Notebooks 06–10 used engine-level development evaluation; Notebook 11 records the frozen official endpoint benchmark. Later development scores answer separate questions.
+
+- **Error diagnosis (12):** means-and-slopes HGB MAE is 4.00 cycles at RUL 0–30, 16.52 at 31–100, and 33.49 above 100. Intermediate-life overestimation and pooled long-horizon underestimation are hidden by the overall average bias. These retrospective stages are not inputs available at prediction time.
+- **Age and nested tuning (13):** on the original 17,731 endpoints, equal-engine MAE is 20.41 for the baseline, 21.04 with age, 20.50 with tuning, and 20.81 with joint age/tuning selection. None improves the primary point estimate.
+- **Longer history (13):** on **13,731 matched training/evaluation endpoints at cycle ≥70**, 50-cycle history reduces equal-engine MAE **15.07 → 12.79** and pooled RMSE **25.85 → 21.86** versus the matched 30-cycle reference. Near-failure MAE changes **3.76 → 3.56**. The primary improvement appears in all five folds and 76/100 engines; its conditional paired interval is −2.91 to −1.67 cycles.
+
+The matched 15.07-cycle reference must not be replaced by the full-population 20.41-cycle baseline when quoting the history benefit. These reused development engines support a promising candidate, not fresh confirmation. The local Streamlit demonstration retains the frozen 30-cycle, 60-training-engine model.
+
+Inspect [Notebook 12](notebooks/12_error_analysis.ipynb), [Notebook 13](notebooks/13_hgb_improvement_experiments.ipynb), and [saved improvement metrics](artifacts/hgb-improvements-v1/summary.csv).
+
+## FD003 replication: Notebook 14
+
+**The fixed replication supports the longer-history benefit, with less consistency across engines and folds than FD001.** Both procedures are retrained on FD003, using five engine folds and identical fitting/evaluation endpoints at cycle ≥70. This is a representation replication on related simulated data, not direct transfer of the FD001 model.
+
+| FD003: 100 engines, 17,820 matched endpoints | Equal-engine MAE | Pooled RMSE | Near-failure MAE |
+|---|---:|---:|---:|
+| 30-cycle means/slopes HGB | 22.79 | 45.10 | 4.46 |
+| 50-cycle means/slopes HGB | 21.53 | 42.61 | 3.76 |
+
+The primary difference is **−1.26 cycles**, conditional 95% paired-engine interval **[−2.07, −0.46]**. Near-failure MAE improves by 0.70 cycles, passing the predeclared +0.5-cycle allowance. Improvement occurs in **58/100 engines and 3/5 folds**, not uniformly. Long-horizon error remains substantial: above 100 RUL, 50-cycle MAE is 45.69 cycles and this group contributes 92.76% of squared error.
+
+The timestamped protocol fixes both configurations before fitting. Official FD003 test files remain reserved; the runner rejects their file-open attempts. No app replacement, new uncertainty calibration, or maintenance-safety claim follows from this result. See [executed Notebook 14](notebooks/14_fd003_history_replication.ipynb), [protocol](artifacts/fd003-replication-v1/protocol.json), and [decision](artifacts/fd003-replication-v1/decision.json).
+
+Reproduce into new directories, using the pinned runtime:
+
+```sh
+.venv/bin/python scripts/run_fd003_replication.py --out artifacts/repeat-fd003-smoke --diagnostic
+.venv/bin/python scripts/run_fd003_replication.py --out artifacts/repeat-fd003
+```
+
+The diagnostic uses 10 engines, two folds, and five iterations and cannot produce a research conclusion. The full run fits exactly ten models, without tuning. To rebuild and execute Notebook 14 from the archived `fd003-replication-v1` results:
+
+```sh
+.venv/bin/python scripts/build_fd003_replication_notebook.py
+.venv/bin/python scripts/execute_fd003_replication_notebook.py
+```
+
+Validation: **34 tests passed**, Notebook 14 executed with three inspected figures, and all 655 preserved preexisting files retained their hashes. See the [replication validation record](reports/fd003_replication_validation.json).
 
 ## Run locally
 
@@ -70,7 +111,7 @@ Rebuild figures and execute the saved-result narratives:
 
 These scripts read the archived completed runs, not `repeat-*` directories. The notebook executor uses the invoking Python interpreter, executes only 07–11, and also writes HTML to `reports/notebook-html/`. Each notebook states its question, method, result, and limitations. `scripts/build_notebooks.py` recreates their source narratives; it is not necessary for normal use.
 
-## Evaluation protocol
+## Original FD001 evaluation protocol
 
 Engine identity determines partitions before any normalization. Five outer folds use seed 42; each outer training fleet has a separate 64/16 inner split for neural epoch selection. Scaling and the near-constant feature filter are fitted only on the relevant training partition. Labels, engine ID, age, and future measurements are excluded from predictor features. Full-trajectory development windows use cycles `t−29..t` and target `T−t`.
 
@@ -86,6 +127,8 @@ The official test is evaluated only after a timestamped hash-checked freeze, wit
 |---|---|
 | `notebooks/01*`–`06*` | Original notebooks, byte-for-byte preserved |
 | `notebooks/07*`–`11*` | Executed audit, temporal, neural, reliability, and final-test narratives |
+| `notebooks/12*`–`13*` | Post-freeze FD001 error diagnosis and age/tuning/history experiments |
+| `notebooks/14*`, `artifacts/fd003-replication-v1/` | Fixed FD003 replication, protocol, fitted models, predictions, and executed findings |
 | `src/fd001/` | Validation, splitting, preprocessing, features, models, evaluation, uncertainty, warnings, artifacts, CLI |
 | `configs/` | Fixed development and smoke configurations |
 | `artifacts/baseline-audit/` | Preserved Notebook 06 reproduction and audit checkpoint |
@@ -99,4 +142,4 @@ The official test is evaluated only after a timestamped hash-checked freeze, wit
 
 Upload or clone the repository into Colab, change to its root, and run `!python scripts/colab_setup.py`. Then prefix the documented `.venv/bin/python ...` commands with `!`. The helper installs an isolated Python 3.13.15 environment through uv instead of changing the hosted kernel's numerical packages; run `!.venv/bin/python scripts/execute_notebooks.py` to execute narratives in that interpreter. See [uv's environment documentation](https://docs.astral.sh/uv/pip/environments/). Hosted Colab execution and a fresh remote package installation have not been verified in this session; local execution is verified. A machine with the exact pinned Python/runtime remains the reference.
 
-The project does not cover new fleets, other C-MAPSS subsets, real engines, distribution-shift guarantees, a broad architecture search, cost-optimal warnings, or maintenance savings. Cloud deployment is optional and has not been performed. CI configuration is included; only local checks, not a remote CI service run, have been verified.
+The project now includes a fixed retraining-based replication on FD003. It does not cover FD002/FD004 modeling, real engines, direct model transfer, distribution-shift guarantees, a broad architecture search, cost-optimal warnings, or maintenance savings. No prior FD003 modeling was found in the inspected repository; historical non-use elsewhere is unknown. Cloud deployment is optional and has not been performed. CI configuration is included; only local checks, not a remote CI service run, have been verified.

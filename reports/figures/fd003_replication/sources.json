@@ -1,0 +1,16 @@
+{
+  "dataset": "FD003",
+  "training_file": "data/raw/cmapss_data/train_FD003.txt",
+  "training_sha256": "2abbe9968cc5e8eb091980f51b20f62bb4127336d3482cb52071d53bf23329e2",
+  "protocol_sha256": "6e18cdeb9a56eb8124a3725a15ccab35b21afdfad8a5ea91d5689130dec5d904",
+  "run_manifest_sha256": "882619f8db320be0a4f9ba01bb21ddbeb28eea8ff27af67395d3aaf133e7fa9c",
+  "prior_fd001_manifest_sha256": "a9f2cce02389610d27a36df99a0ab60106953556e3795c27ec57e9e37e9f2d33",
+  "eligible_endpoints_per_model": 17820,
+  "scalar_metric_comparisons": 1100,
+  "figures": [
+    "matched_folds",
+    "paired_engines",
+    "stage_errors"
+  ],
+  "official_test_read": false
+}
