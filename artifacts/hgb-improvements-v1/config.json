@@ -1,0 +1,99 @@
+{
+  "dataset": "FD001",
+  "target": "uncapped_RUL",
+  "clip_predictions": false,
+  "outer_folds_source": "artifacts/temporal/folds.json",
+  "inner_folds": 3,
+  "inner_seed": 13042,
+  "random_state": 42,
+  "threads": 4,
+  "window": 30,
+  "history_lengths": [
+    30,
+    50,
+    70
+  ],
+  "history_common_endpoint": 70,
+  "iterations": [
+    50,
+    100,
+    200,
+    400
+  ],
+  "profiles": [
+    {
+      "name": "baseline",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+    },
+    {
+      "name": "slow",
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+    },
+    {
+      "name": "fast",
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+    },
+    {
+      "name": "shallow",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 50,
+      "l2_regularization": 10.0
+    },
+    {
+      "name": "deep",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+    },
+    {
+      "name": "large_leaves",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 10.0
+    },
+    {
+      "name": "regularized",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 50,
+      "l2_regularization": 10.0
+    },
+    {
+      "name": "deep_regularized",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 50,
+      "l2_regularization": 10.0
+    }
+  ],
+  "selection": {
+    "primary": "equal_engine_mae",
+    "near_failure_mae_allowance_cycles": 0.5,
+    "reference": "matching baseline with no age, 30 cycles, 200 iterations",
+    "tie_break": [
+      "complexity",
+      "age",
+      "length",
+      "profile",
+      "iterations"
+    ],
+    "complexity": "max_leaf_nodes times iterations",
+    "guardrail_caveat": "Engineering tolerance, not a safety threshold or equivalence test."
+  },
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 15042,
+  "scope": "Age and nested tuning on endpoints >=30; fixed-setting history ablation and nested length selection on matched training/evaluation endpoints >=70.",
+  "limitations": "Reused development fleet. Finite prespecified search; no official labels, no deployment, no fresh confirmation claim."
+}

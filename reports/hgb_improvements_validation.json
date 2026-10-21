@@ -1,0 +1,41 @@
+{
+  "checked_utc": "2026-10-20T11:54:33.999930+00:00",
+  "preexisting_files_checked": 746,
+  "preexisting_files_changed": [],
+  "preserved_notebooks_sha256": {
+    "notebooks/04_age_and_sensor_comparison.ipynb": "2a39df5c810c6caf22d325199ea3b381614a196e4deb28d2d1468db721ea4ffd",
+    "notebooks/06_robustness_and_engine_level_cv.ipynb": "34689e886b791f54f4cd0923cc10496cba2ee87d5af5553c4fbab3d9df5b7171",
+    "notebooks/01_data_setup_and_understanding.ipynb": "e0066240a563d5b18f9377f4c15ecd4da675829327426d88039d3db98eebf825",
+    "notebooks/11_frozen_test_and_demonstration.ipynb": "613404daa4380b894f0a784b3eba36a27021d20e1c0328811afb13a16fb26461",
+    "notebooks/05_stronger_baselines_and_value_of_history.ipynb": "9302b02235f322cd63eab1f71fc2bdeb94a7c528cb2030534425b4d17c2ebf06",
+    "notebooks/09_controlled_neural_comparison.ipynb": "9f4a09fb66212e54768e22664cc3bab05c296e197f48ebb249aa80b045889c4d",
+    "notebooks/02_baselines_and_first_neural_network.ipynb": "69ade8123022aad764fbfcac1e4e44bb60a0aaa75b9a10587570afa79f7736f2",
+    "notebooks/07_audit_and_reproducible_baseline.ipynb": "4fefc482bdec03270308c71a97a9e6030e045996b62f3c2f4c0ca4da2cb46db3",
+    "notebooks/12_error_analysis.ipynb": "25eccb267ab80536a6ada468d75a2eca3bc4015f9c39bd74e43ed8171c68ef3d",
+    "notebooks/10_reliability_and_warning_replay.ipynb": "72a096e7104888ca7d7f724b17b3cf6e81f86084ac4e158c27de6fd75a0348ea",
+    "notebooks/03_lstm_sequence_model.ipynb": "90417ce43b5c9015778242f3da2127e887d99b7f494b97b9f70e762e66ba901c",
+    "notebooks/08_temporal_information_ablation.ipynb": "d59ed817d25b0dc5a4f9c1ad778130f732d8a4e1f5ee21cb7d17913dbe7e47a3"
+  },
+  "run_manifest_sha256": "a9f2cce02389610d27a36df99a0ab60106953556e3795c27ec57e9e37e9f2d33",
+  "notebook": "notebooks/13_hgb_improvement_experiments.ipynb",
+  "notebook_sha256": "83ffac9c90495df3e6b70a4223e5802f045abd30698621839e3b2ff8917e522a",
+  "executed_code_cells": 12,
+  "figures": 6,
+  "tests": [
+    "tests/test_improvements.py: 4 passed",
+    "tests/test_pipeline.py: 11 passed"
+  ],
+  "checks": [
+    "source and result hashes",
+    "training-only raw data",
+    "nested engine partitions and preprocessing membership",
+    "exact archived baseline reproduction",
+    "independent pooled and stage calculations",
+    "matched history populations",
+    "inner-only selection replay",
+    "top-to-bottom notebook execution",
+    "six figures visually inspected"
+  ],
+  "official_test_used_for_development": false,
+  "prior_frozen_model_changed": false
+}
