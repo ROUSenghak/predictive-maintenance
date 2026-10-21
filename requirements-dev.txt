@@ -1,1 +1,4 @@
 -r environment/requirements-lock.txt
+# HTTP API and in-process request tests.
+fastapi==0.143.0
+httpx2==2.16.0
