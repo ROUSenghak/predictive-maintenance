@@ -258,6 +258,53 @@ Run all tracking tests (separate from the frozen Linux research tests):
 .venv-mlflow/bin/python -m unittest discover -s tests -p 'test_mlflow*.py' -v
 ```
 
+## 9. Record one genuinely fresh diagnostic training run
+
+The historical comparison above is an import. To learn the full tracking flow,
+the repository also has a manually dispatched GitHub Actions workflow that runs
+one new, small training execution in the pinned Linux research environment. It
+uses only one development fold and the `mean_slope` procedure, so it is a
+diagnostic execution—not a new model-selection or test result.
+
+In GitHub, open **Actions → Fresh diagnostic training → Run workflow**. The
+workflow verifies the frozen model before and after training, then uploads an
+artifact named `fd001-diagnostic-<workflow-run-id>`. Download and unzip that
+artifact. It contains `diagnostic-output/` and `diagnostic-training.log`.
+
+Validate it locally without writing to MLflow:
+
+```sh
+.venv-mlflow/bin/python scripts/record_mlflow_training_run.py \
+  --source path/to/diagnostic-output \
+  --training-log path/to/diagnostic-training.log \
+  --dry-run
+```
+
+Then record exactly that execution:
+
+```sh
+.venv-mlflow/bin/python scripts/record_mlflow_training_run.py \
+  --source path/to/diagnostic-output \
+  --training-log path/to/diagnostic-training.log
+```
+
+The command prints a direct run link. In that run:
+
+- **Parameters** are the training choices, such as the window, representation,
+  one-fold limit, and histogram-gradient-boosting settings.
+- **Metrics** are numerical summaries calculated by the research pipeline.
+- **Artifacts → execution** contains the complete configuration, predictions,
+  per-fold/per-engine tables, and the newly fitted serialized predictor.
+- **Artifacts → logs** contains the console training log.
+- **Tags** connect the record to its original Git commit, training-data hash,
+  source timestamps, and diagnostic scope.
+
+The recorder validates every source hash before writing, downloads and hashes
+every uploaded artifact before marking the run finished, and returns
+`already_recorded` for an identical verified execution. It never imports or
+loads the predictor. The frozen predictor under `artifacts/frozen/` is only
+verified; it is not overwritten, registered, or promoted.
+
 For UI acceptance, open the parent's comparison PNG and a candidate's diagnostic
 PNG **inside MLflow**, then download a CSV and inspect its headers and rows.
 An HTTP 200 or a successful upload alone does not establish that the browser
