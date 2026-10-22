@@ -1,0 +1,5 @@
+# Separate tracking environment; do not install into the frozen research runtime.
+mlflow==3.17.2
+# Offline PNG diagnostics; independent of the frozen training environment.
+matplotlib==3.11.2
+numpy==2.5.4

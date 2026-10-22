@@ -8,4 +8,5 @@ __pycache__/
 artifacts/smoke*/
 artifacts/repeat*/
 reports/notebook-html/
+.mlflow-local/
 

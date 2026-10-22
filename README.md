@@ -124,6 +124,21 @@ Run the endpoint example against your running server, or run the automated check
 
 API tests use the real frozen model in process. Client and Streamlit tests use controlled HTTP responses, including outages and retry recovery. The frozen model and research artifacts are unchanged by this integration.
 
+## Learn experiment tracking with MLflow
+
+An optional, separate MLflow environment can import the archived matched FD001
+30/50/70-cycle history study without loading models or changing the frozen
+research runtime. The importer checks artifact hashes, matched endpoints and
+metric arithmetic before recording parameters, metrics, evidence and provenance.
+Follow the [step-by-step learning exercise](docs/mlflow-learning.md). This adds
+historical experiment tracking; model registration and deployment are not part
+of this exercise.
+
+The same guide includes an optional diagnostics step: attach comparison charts,
+engine trajectories, prediction/error plots, and supporting CSVs to the existing
+runs with `scripts/enrich_mlflow_runs.py`. These appear under **Artifacts**, not
+the **Model metrics** tab, and require no retraining.
+
 ## Reproduce experiments
 
 Output directories must be new: the runner refuses to overwrite results. First run the small smoke experiments, then the full sequence. The commands below preserve the archived runs.
