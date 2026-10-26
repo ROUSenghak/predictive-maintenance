@@ -49,6 +49,19 @@ def test_warning_is_causal_latched_and_requires_real_history():
     with pytest.raises(ValueError): warning_states([30, 32], [5., 5.], config)
 
 
+def test_warning_threshold_consecutive_reset_and_persistence():
+    config = CONFIG['warning']
+    cycles = np.arange(30, 38)
+    # Equality qualifies. A value just above the threshold resets the count;
+    # after three new qualifying predictions, the warning latches permanently.
+    predictions = np.array([30., 30., 30.01, 30., 29., 30., 200., 200.])
+    states = warning_states(cycles, predictions, config)
+    np.testing.assert_array_equal(
+        states,
+        [False, False, False, False, False, True, True, True],
+    )
+
+
 def test_warning_outcomes_need_complete_trajectories():
     frames = []
     for e, lifetime, warning_cycle in [(1, 100, 35), (2, 100, 70), (3, 100, 98), (4, 100, 100)]:

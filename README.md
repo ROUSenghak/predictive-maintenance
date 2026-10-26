@@ -124,6 +124,14 @@ PREDICTIVE_MAINTENANCE_API_URL=http://127.0.0.1:9000/ .venv/bin/python -m stream
 
 The API must already be running at that address. Requests use a 3-second connection timeout and a 30-second read timeout. Connection failures, rejected input, and incompatible responses display an error and a **Retry** button; the UI clears prediction results and does not fall back to local inference. Metadata and replay results are fetched on each rerun; only the local data are cached.
 
+Use **Previous**, **Next**, or the synchronized cycle slider to reveal an
+engine's history progressively. The sensor chart highlights the exact observed
+portion of the current 30-cycle feature window; before cycle 30 it also explains
+the frozen first-observation padding policy. The default inference view hides
+failure-derived values. Enable **Retrospective evaluation** to reveal actual RUL,
+signed error (`prediction - actual`), and the historical true-RUL curve without
+changing the API request, model prediction, or warning state.
+
 FastAPI loads and verifies the included frozen model once at startup; retraining is not required. Streamlit retains local FD001 data for selecting observed histories and displaying retrospective truth, but model loading, normalization, predictions, and warning calculations happen in FastAPI. Only load the repository's trusted serialized model artifacts. CPU inference is intentional; CUDA is not needed. Paths are resolved from the repository or `PREDICTIVE_MAINTENANCE_ROOT`, with no personal Drive paths.
 
 ### API and replay checks
