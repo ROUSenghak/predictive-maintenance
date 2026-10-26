@@ -13,7 +13,7 @@ from fastapi.responses import RedirectResponse
 from threadpoolctl import threadpool_limits
 
 from fd001.data import project_root
-from fd001.final_procedure import verify_freeze
+from fd001.inference_runtime import prepare_model_import, verify_inference_bundle
 from fd001.features import make_windows
 from fd001.warnings import warning_states
 
@@ -24,11 +24,12 @@ async def lifespan(app: FastAPI):
     frozen = root / "artifacts/frozen"
 
     # Verify the artifact, inference code, and core dependencies.
-    freeze_record = verify_freeze(root, frozen)
+    freeze_record = verify_inference_bundle(root, frozen)
 
     # Load once when this server process starts.
-    model = joblib.load(frozen / "model/predictor.joblib")
     config = json.loads((frozen / "config.json").read_text())
+    prepare_model_import(config["selected"])
+    model = joblib.load(frozen / "model/predictor.joblib")
     split = json.loads((frozen / "split.json").read_text())
 
     app.state.model = model

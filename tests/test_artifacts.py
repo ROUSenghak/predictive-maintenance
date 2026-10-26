@@ -8,7 +8,7 @@ from threadpoolctl import threadpool_limits
 from fd001.artifacts import sha256
 from fd001.data import load_measurements
 from fd001.features import make_windows
-from fd001.final_procedure import verify_freeze
+from fd001.inference_runtime import verify_inference_bundle
 from fd001.evaluation import metrics, nasa_score
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_frozen_inference_and_official_endpoint_alignment():
     frozen = ROOT/'artifacts/frozen'
-    verify_freeze(ROOT, frozen)
+    verify_inference_bundle(ROOT, frozen)
     predictor = joblib.load(frozen/'model/predictor.joblib')
     split = json.loads((frozen/'split.json').read_text())
     assert predictor.preprocessor.fit_engines == split['train']

@@ -1,0 +1,14 @@
+# Cross-platform runtime for the frozen scikit-learn API and Streamlit replay.
+# Neural training remains pinned separately in requirements.txt.
+numpy==2.5.3
+pandas==3.0.6
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+threadpoolctl==3.7.0
+fastapi==0.143.0
+uvicorn==0.54.0
+httpx2==2.16.0
+requests==2.34.2
+altair==6.3.0
+streamlit==1.66.0

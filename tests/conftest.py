@@ -8,6 +8,14 @@ from urllib.parse import urlsplit
 import pytest
 import requests
 
+from fd001.inference_runtime import prepare_model_import
+
+
+# The frozen deployment model is sklearn-based.  This keeps its historical
+# pickle class importable on systems where the optional training package
+# PyTorch is unavailable.
+prepare_model_import("mean_slope")
+
 
 @pytest.fixture
 def replay_http(monkeypatch):

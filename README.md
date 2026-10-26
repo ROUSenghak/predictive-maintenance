@@ -74,6 +74,27 @@ Validation: **34 tests passed**, Notebook 14 executed with three inspected figur
 
 The verified Linux CPU runtime uses Python **3.13.15**, NumPy 2.5.3, pandas 3.0.6, scikit-learn 1.9.1, and PyTorch 2.14.1+cpu. `environment/baseline-runtime-freeze.txt` preserves the environment before adding tooling; `environment/requirements-lock.txt` pins the research and Streamlit dependencies. `requirements-dev.txt` additionally specifies FastAPI and the HTTP test client. The original unpinned requirements are in `provenance/`.
 
+For API inference and the Streamlit replay on macOS, install the separate
+cross-platform runtime. The frozen deployment model is the scikit-learn
+`mean_slope` model, so PyTorch is not required for inference:
+
+```sh
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-inference.txt
+PYTHONPATH=src python -m uvicorn api.main:app --host 127.0.0.1 --port 8000
+```
+
+In a second terminal:
+
+```sh
+source .venv/bin/activate
+PYTHONPATH=src python -m streamlit run app/streamlit_app.py
+```
+
+The Linux research environment is still required for neural training and for
+strict verification of every training dependency.
+
 From a checkout with Python 3.13.15:
 
 ```sh

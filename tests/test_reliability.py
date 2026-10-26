@@ -1,4 +1,5 @@
 import json
+from importlib import metadata
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -61,6 +62,10 @@ def test_warning_outcomes_need_complete_trajectories():
 
 
 def test_freeze_tampering_rejected(tmp_path):
+    try:
+        metadata.version("torch")
+    except metadata.PackageNotFoundError:
+        pytest.skip("Strict research freeze verification requires the Linux training runtime.")
     (tmp_path/'model.txt').write_text('frozen')
     write_json(tmp_path/'freeze.json', {'frozen_artifacts_sha256': {'model.txt': sha256(tmp_path/'model.txt')},
         'code_sha256': {}, 'environment': environment()})
