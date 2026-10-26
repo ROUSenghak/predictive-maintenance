@@ -72,6 +72,39 @@ Validation: **34 tests passed**, Notebook 14 executed with three inspected figur
 
 ## Run locally
 
+### Docker Compose
+
+With Docker Desktop installed and running, start both services from the repository root:
+
+```sh
+docker compose up --build
+```
+
+Open the replay at <http://localhost:8501> and API documentation at
+<http://localhost:8000/docs>. The two images share the pinned inference runtime;
+the API contains the frozen model and the UI contains the replay data. Both run
+as non-root users, without mounting a host Python environment or source directory.
+
+For a background run with a bounded readiness check:
+
+```sh
+docker compose up --build -d --wait --wait-timeout 180
+python3 scripts/smoke_containers.py --check-compose
+docker compose down --timeout 20
+```
+
+The smoke command uses only Python's standard library on the host. It compares
+served predictions with archived evidence, checks validation and warning behavior,
+and exercises the actual Streamlit client and AppTest from inside the UI container.
+The new **Container checks** workflow builds and tests both images on native Linux
+AMD64 and ARM64 runners. This is integration CI; it does not publish or deploy images.
+
+See the [container learning guide](docs/container-learning.md) for Docker Desktop
+setup, the purpose of each component, logs, port conflicts, troubleshooting, and
+the distinction between executed checks and pending container/browser verification.
+
+### Python virtual environment
+
 The verified Linux CPU runtime uses Python **3.13.15**, NumPy 2.5.3, pandas 3.0.6, scikit-learn 1.9.1, and PyTorch 2.14.1+cpu. `environment/baseline-runtime-freeze.txt` preserves the environment before adding tooling; `environment/requirements-lock.txt` pins the research and Streamlit dependencies. `requirements-dev.txt` additionally specifies FastAPI and the HTTP test client. The original unpinned requirements are in `provenance/`.
 
 For API inference and the Streamlit replay on macOS, install the separate

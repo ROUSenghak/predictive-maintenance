@@ -1,0 +1,32 @@
+# Allowlist the build inputs. No local environments, secrets, tracking stores,
+# notebooks, test labels, or unrelated experiment outputs enter the context.
+**
+!Dockerfile
+!requirements-inference.txt
+!api/
+api/**
+!api/*.py
+!app/
+app/**
+!app/*.py
+!src/
+src/**
+!src/fd001/
+src/fd001/**
+!src/fd001/*.py
+!artifacts/
+artifacts/**
+!artifacts/frozen/
+artifacts/frozen/**
+!artifacts/frozen/*.json
+!artifacts/frozen/model/
+artifacts/frozen/model/**
+!artifacts/frozen/model/predictor.joblib
+!artifacts/frozen/model/preprocessing.json
+!data/
+data/**
+!data/raw/
+data/raw/**
+!data/raw/cmapss_data/
+data/raw/cmapss_data/**
+!data/raw/cmapss_data/train_FD001.txt
