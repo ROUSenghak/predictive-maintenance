@@ -58,3 +58,214 @@ jobs:
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.revision=${{ github.sha }}
+
+  deploy:
+    name: Deploy to Azure
+    needs: publish
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    env:
+      AZURE_CORE_OUTPUT: none
+      AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      AZURE_API_APP: ${{ vars.AZURE_API_APP }}
+      AZURE_UI_APP: ${{ vars.AZURE_UI_APP }}
+      AZURE_API_URL: ${{ vars.AZURE_API_URL }}
+      AZURE_UI_URL: ${{ vars.AZURE_UI_URL }}
+
+    steps:
+      - name: Require successful data and container checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          required_workflows=(checks.yml container-checks.yml)
+
+          for workflow in "${required_workflows[@]}"; do
+            conclusion=""
+            echo "Waiting for ${workflow} at ${GITHUB_SHA}"
+
+            for attempt in $(seq 1 80); do
+              result="$(gh run list \
+                --repo "$GITHUB_REPOSITORY" \
+                --workflow "$workflow" \
+                --commit "$GITHUB_SHA" \
+                --limit 1 \
+                --json status,conclusion \
+                --jq '.[0] | [.status, (.conclusion // "")] | @tsv')"
+
+              if [[ -n "$result" ]]; then
+                IFS=$'\t' read -r status conclusion <<< "$result"
+                echo "${workflow}: ${status}${conclusion:+ (${conclusion})}"
+
+                if [[ "$status" == "completed" ]]; then
+                  if [[ "$conclusion" != "success" ]]; then
+                    echo "::error::${workflow} concluded ${conclusion}; refusing deployment"
+                    exit 1
+                  fi
+                  break
+                fi
+              else
+                echo "${workflow}: run not visible yet"
+              fi
+
+              sleep 15
+            done
+
+            if [[ "$conclusion" != "success" ]]; then
+              echo "::error::Timed out waiting for successful ${workflow}"
+              exit 1
+            fi
+          done
+
+      - name: Validate deployment configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          required=(
+            AZURE_RESOURCE_GROUP
+            AZURE_API_APP
+            AZURE_UI_APP
+            AZURE_API_URL
+            AZURE_UI_URL
+          )
+          for name in "${required[@]}"; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::Missing GitHub repository variable ${name}"
+              exit 1
+            fi
+          done
+
+      - name: Log in to Azure with OIDC
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Prepare Container Apps deployment
+        shell: bash
+        run: az extension add --name containerapp --upgrade --only-show-errors
+
+      - name: Resolve immutable image tags
+        id: images
+        shell: bash
+        run: |
+          set -euo pipefail
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          echo "api=ghcr.io/${owner}/predictive-maintenance-api:${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+          echo "ui=ghcr.io/${owner}/predictive-maintenance-ui:${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy API image
+        shell: bash
+        env:
+          API_IMAGE: ${{ steps.images.outputs.api }}
+        run: |
+          set -euo pipefail
+          az containerapp update \
+            --resource-group "$AZURE_RESOURCE_GROUP" \
+            --name "$AZURE_API_APP" \
+            --image "$API_IMAGE" \
+            --only-show-errors
+
+          actual="$(az containerapp show \
+            --resource-group "$AZURE_RESOURCE_GROUP" \
+            --name "$AZURE_API_APP" \
+            --query 'properties.template.containers[0].image' \
+            --output tsv)"
+          if [[ "$actual" != "$API_IMAGE" ]]; then
+            echo "::error::API image mismatch: expected ${API_IMAGE}, found ${actual}"
+            exit 1
+          fi
+
+      - name: Verify API health and model metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          wait_for_json() {
+            local url="$1"
+            local expected="$2"
+            local label="$3"
+
+            for attempt in $(seq 1 18); do
+              body="$(curl --fail --silent --show-error \
+                --connect-timeout 10 --max-time 45 "$url" || true)"
+              if [[ "$body" == *"$expected"* ]]; then
+                echo "${label} is ready"
+                return 0
+              fi
+              echo "Waiting for ${label} (${attempt}/18)"
+              sleep 10
+            done
+
+            echo "::error::${label} did not return the expected response"
+            return 1
+          }
+
+          wait_for_json "${AZURE_API_URL}/health" '"status":"ok"' "API health"
+          wait_for_json "${AZURE_API_URL}/model-info" '"dataset":"FD001"' "API model metadata"
+
+      - name: Deploy UI image
+        shell: bash
+        env:
+          UI_IMAGE: ${{ steps.images.outputs.ui }}
+        run: |
+          set -euo pipefail
+          az containerapp update \
+            --resource-group "$AZURE_RESOURCE_GROUP" \
+            --name "$AZURE_UI_APP" \
+            --image "$UI_IMAGE" \
+            --set-env-vars "PREDICTIVE_MAINTENANCE_API_URL=${AZURE_API_URL}" \
+            --only-show-errors
+
+          actual="$(az containerapp show \
+            --resource-group "$AZURE_RESOURCE_GROUP" \
+            --name "$AZURE_UI_APP" \
+            --query 'properties.template.containers[0].image' \
+            --output tsv)"
+          if [[ "$actual" != "$UI_IMAGE" ]]; then
+            echo "::error::UI image mismatch: expected ${UI_IMAGE}, found ${actual}"
+            exit 1
+          fi
+
+      - name: Verify public UI
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 18); do
+            status="$(curl --silent --show-error \
+              --connect-timeout 10 --max-time 45 \
+              --output /dev/null --write-out '%{http_code}' \
+              "$AZURE_UI_URL" || true)"
+            if [[ "$status" == "200" ]]; then
+              echo "UI is ready"
+              exit 0
+            fi
+            echo "Waiting for UI: HTTP ${status:-unavailable} (${attempt}/18)"
+            sleep 10
+          done
+
+          echo "::error::UI did not become ready"
+          exit 1
+
+      - name: Write deployment summary
+        if: success()
+        shell: bash
+        env:
+          API_IMAGE: ${{ steps.images.outputs.api }}
+          UI_IMAGE: ${{ steps.images.outputs.ui }}
+        run: |
+          {
+            echo "## Azure deployment"
+            echo
+            echo "- API image: \`${API_IMAGE}\`"
+            echo "- UI image: \`${UI_IMAGE}\`"
+            echo "- API health: ${AZURE_API_URL}/health"
+            echo "- UI: ${AZURE_UI_URL}"
+          } >> "$GITHUB_STEP_SUMMARY"

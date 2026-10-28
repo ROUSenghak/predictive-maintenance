@@ -117,12 +117,14 @@ Linux AMD64 images to GitHub Container Registry:
 - `ghcr.io/rousenghak/predictive-maintenance-api:latest`
 - `ghcr.io/rousenghak/predictive-maintenance-ui:latest`
 
-It also publishes immutable tags using the full Git commit SHA. Prefer a SHA tag
-when recording a reproducible deployment. Publishing an image does not itself
-replace a running Azure revision; create or automate a new Container Apps
-revision to deploy a newly published image, preserve the UI environment
-variable, and verify `/health` plus the replay before considering the update
-complete.
+It also publishes immutable tags using the full Git commit SHA. After both image
+publishes and the separate data/inference and container workflows succeed, the
+same workflow authenticates to Azure with GitHub OIDC and a user-assigned managed
+identity scoped to this resource group. It deploys the API SHA image first,
+checks `/health` and `/model-info`, deploys the UI SHA image while preserving
+`PREDICTIVE_MAINTENANCE_API_URL`, and finally checks the public UI. A failed CI
+or health check stops the deployment. No long-lived Azure password is stored in
+GitHub.
 
 ## Run locally
 
