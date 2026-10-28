@@ -40,8 +40,7 @@ FROM runtime AS ui
 COPY app/ ./app/
 COPY src/fd001/__init__.py src/fd001/data.py ./src/fd001/
 COPY data/raw/cmapss_data/train_FD001.txt ./data/raw/cmapss_data/train_FD001.txt
-ENV PREDICTIVE_MAINTENANCE_API_URL=http://api:8000 \
-    STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+ENV STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
 USER appuser
 EXPOSE 8501
 HEALTHCHECK --interval=5s --timeout=5s --start-period=30s --retries=12 \
