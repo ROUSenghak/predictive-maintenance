@@ -70,6 +70,60 @@ The diagnostic uses 10 engines, two folds, and five iterations and cannot produc
 
 Validation: **34 tests passed**, Notebook 14 executed with three inspected figures, and all 655 preserved preexisting files retained their hashes. See the [replication validation record](reports/fd003_replication_validation.json).
 
+## Live deployment
+
+The replay is deployed to Azure Container Apps:
+
+- **Streamlit replay:** <https://predictive-maintenance-ui.graypond-c545f000.swedencentral.azurecontainerapps.io>
+- **API health:** <https://predictive-maintenance-api.graypond-c545f000.swedencentral.azurecontainerapps.io/health>
+- **Interactive API documentation:** <https://predictive-maintenance-api.graypond-c545f000.swedencentral.azurecontainerapps.io/docs>
+
+The public deployment is a portfolio demonstration on simulated NASA C-MAPSS
+data. It is not a production maintenance service or a safety recommendation.
+
+### Deployed architecture
+
+```text
+Browser
+  -> predictive-maintenance-ui (Streamlit, target port 8501)
+  -> predictive-maintenance-api (FastAPI, target port 8000)
+  -> verified frozen model and preprocessing artifacts
+```
+
+Both apps run in the `predictive-maintenance-env` Container Apps environment in
+Sweden Central and are organized under the `predictive-maintenance-rg` resource
+group. Each app uses the Consumption workload profile with a minimum of zero and
+a maximum of one replica. Idle apps can therefore scale to zero; the first
+request after inactivity may have a cold-start delay.
+
+The UI learns the API location at runtime from:
+
+```text
+PREDICTIVE_MAINTENANCE_API_URL=https://predictive-maintenance-api.graypond-c545f000.swedencentral.azurecontainerapps.io
+```
+
+This Azure setting is intentionally not embedded in the image. Local Compose
+supplies `http://api:8000`, where `api` is the Compose service name. Azure
+supplies the deployed API address through the Container App revision. This keeps
+one UI image usable in both environments.
+
+### Container release flow
+
+Every push to `main` runs research/inference checks, native AMD64 and ARM64
+container integration checks, and the **Publish container images** workflow.
+The publishing workflow builds the two Dockerfile targets and pushes public
+Linux AMD64 images to GitHub Container Registry:
+
+- `ghcr.io/rousenghak/predictive-maintenance-api:latest`
+- `ghcr.io/rousenghak/predictive-maintenance-ui:latest`
+
+It also publishes immutable tags using the full Git commit SHA. Prefer a SHA tag
+when recording a reproducible deployment. Publishing an image does not itself
+replace a running Azure revision; create or automate a new Container Apps
+revision to deploy a newly published image, preserve the UI environment
+variable, and verify `/health` plus the replay before considering the update
+complete.
+
 ## Run locally
 
 ### Docker Compose
@@ -96,8 +150,9 @@ docker compose down --timeout 20
 The smoke command uses only Python's standard library on the host. It compares
 served predictions with archived evidence, checks validation and warning behavior,
 and exercises the actual Streamlit client and AppTest from inside the UI container.
-The new **Container checks** workflow builds and tests both images on native Linux
-AMD64 and ARM64 runners. This is integration CI; it does not publish or deploy images.
+The **Container checks** workflow builds and tests both images on native Linux
+AMD64 and ARM64 runners. It is separate from **Publish container images**, which
+publishes GHCR packages but does not deploy a new Azure revision.
 
 See the [container learning guide](docs/container-learning.md) for Docker Desktop
 setup, the purpose of each component, logs, port conflicts, troubleshooting, and
@@ -250,11 +305,12 @@ The official test is evaluated only after a timestamped hash-checked freeze, wit
 | `artifacts/temporal/`, `neural/` | Configs, folds, engine/cycle-keyed predictions, fitted models, metrics, histories, timings, hashes |
 | `artifacts/reliability/`, `frozen/`, `official_test/` | Final split, calibration, replay, frozen procedure, separate official results |
 | `provenance/investigation/` | Unchanged exploratory package, kept separate from new results |
-| `app/`, `tests/`, `.github/workflows/` | Streamlit replay, local checks, basic CI configuration |
+| `api/`, `app/`, `Dockerfile`, `compose.yaml` | FastAPI inference service, Streamlit replay, deployable images, and local two-service orchestration |
+| `tests/`, `.github/workflows/` | Automated research, inference, container integration, diagnostic-training, and image-publishing workflows |
 | `reports/` | Technical report, figures, diagnostics, résumé/interview notes, validation evidence |
 
 ## Colab and remaining limits
 
 Upload or clone the repository into Colab, change to its root, and run `!python scripts/colab_setup.py`. Then prefix the documented `.venv/bin/python ...` commands with `!`. The helper installs an isolated Python 3.13.15 environment through uv instead of changing the hosted kernel's numerical packages; run `!.venv/bin/python scripts/execute_notebooks.py` to execute narratives in that interpreter. See [uv's environment documentation](https://docs.astral.sh/uv/pip/environments/). Hosted Colab execution and a fresh remote package installation have not been verified in this session; local execution is verified. A machine with the exact pinned Python/runtime remains the reference.
 
-The project now includes a fixed retraining-based replication on FD003. It does not cover FD002/FD004 modeling, real engines, direct model transfer, distribution-shift guarantees, a broad architecture search, cost-optimal warnings, or maintenance savings. No prior FD003 modeling was found in the inspected repository; historical non-use elsewhere is unknown. Cloud deployment is optional and has not been performed. CI configuration is included; only local checks, not a remote CI service run, have been verified.
+The project now includes a fixed retraining-based replication on FD003. It does not cover FD002/FD004 modeling, real engines, direct model transfer, distribution-shift guarantees, a broad architecture search, cost-optimal warnings, or maintenance savings. No prior FD003 modeling was found in the inspected repository; historical non-use elsewhere is unknown. The Streamlit and FastAPI demonstration is deployed to Azure Container Apps, and the documented GitHub Actions checks and image publication have run successfully. Cloud availability demonstrates packaging and integration; it does not expand the model's evidential or safety scope.
